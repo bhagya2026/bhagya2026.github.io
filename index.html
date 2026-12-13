@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Bhagyashree B | MCA Student Portfolio
+    </title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: #38bdf8;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid #1e293b;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 50px;
+        }
+
+        .bb-logo {
+            width: 105px;
+            height: 45px;
+            display: block;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #38bdf8;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 28px;
+            color: #38bdf8;
+            cursor: pointer;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: rgba(56, 189, 248, 0.08);
+            border-radius: 50%;
+            filter: blur(80px);
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1px solid #334155;
+            border-radius: 30px;
+            background: rgba(30, 41, 59, 0.7);
+            color: #38bdf8;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .hero-welcome {
+            color: #94a3b8;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            color: white;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+            text-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            color: #cbd5e1;
+            margin-bottom: 22px;
+            font-weight: 500;
+        }
+
+        .hero-divider {
+            color: #38bdf8;
+            margin: 0 8px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 720px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        .hero-focus {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .hero-focus span {
+            color: #cbd5e1;
+            font-size: 14px;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: 1px solid #38bdf8;
+        }
+
+        .btn-primary {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            color: #38bdf8;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            transform: translateY(-3px);
+        }
+
+        .hero-chips {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 7px 13px;
+            border-radius: 20px;
+            border: 1px solid #334155;
+            font-size: 13px;
+        }
+
+
+        /* ================= ABOUT ================= */
+
+        .about-intro {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .about-intro p {
+            color: #94a3b8;
+            font-size: 17px;
+        }
+
+        .about-intro strong {
+            color: #38bdf8;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .about-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 30px 24px;
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
+
+        .about-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .about-card h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .about-card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .about-card li {
+            color: #94a3b8;
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        .about-card li::before {
+            content: "•";
+            color: #38bdf8;
+            margin-right: 8px;
+        }
+
+
+        /* ================= CURRENT FOCUS ================= */
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .focus-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .focus-card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
+
+        .focus-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            font-size: 28px;
+        }
+
+        .focus-card h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+
+        .focus-card p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+
+        /* ================= SKILLS ================= */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .skill-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .skill-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .skill-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid #334155;
+            font-size: 22px;
+        }
+
+        .skill-heading h3 {
+            color: white;
+            font-size: 19px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill-tag {
+            padding: 7px 13px;
+            border-radius: 18px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            color: #38bdf8;
+            border-color: #38bdf8;
+        }
+
+
+        /* ================= PROJECTS ================= */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 27px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.08);
+        }
+
+        .project-card:hover::before {
+            background: #38bdf8;
+        }
+
+        .featured-project {
+            grid-column: span 2;
+            border-color: rgba(56, 189, 248, 0.45);
+            background: linear-gradient(135deg, #1e293b, #172033);
+        }
+
+        .featured-project::before {
+            background: #38bdf8;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .project-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .project-category {
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .project-card h3 {
+            color: white;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 20px;
+        }
+
+        .project-tech span {
+            color: #cbd5e1;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .project-type {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .project-link {
+            display: inline-block;
+            width: fit-content;
+            padding: 9px 16px;
+            border: 1px solid #38bdf8;
+            border-radius: 7px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .project-link:hover {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+
+        /* ================= LEARNING ================= */
+
+        .learning-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .learning-item {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 10px 17px;
+            color: #cbd5e1;
+            transition: 0.3s;
+        }
+
+        .learning-item:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+
+        /* ================= EDUCATION ================= */
+
+        .education-wrapper {
+            max-width: 850px;
+            margin: auto;
+            position: relative;
+        }
+
+        .education-wrapper::before {
+            content: "";
+            position: absolute;
+            left: 25px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: #334155;
+        }
+
+        .education-item {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 30px;
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-dot {
+            position: absolute;
+            left: 12px;
+            top: 28px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f172a;
+            border: 2px solid #38bdf8;
+            border-radius: 50%;
+            font-size: 13px;
+            z-index: 2;
+        }
+
+        .education-box {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .education-box:hover {
+            transform: translateX(5px);
+            border-color: #38bdf8;
+        }
+
+        .education-status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 15px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .education-box h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .education-degree {
+            color: #38bdf8;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .education-description {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+
+        /* ================= CERTIFICATIONS ================= */
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .cert-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 28px 24px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            transition: 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-7px);
+            border-color: #38bdf8;
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.08);
+        }
+
+        .cert-card:hover::before {
+            background: #38bdf8;
+        }
+
+        .cert-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid #334155;
+            border-radius: 13px;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .cert-card h3 {
+            color: white;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .cert-card p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .cert-label {
+            display: inline-block;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+
+        /* ================= CONTACT ================= */
+
+        .contact-intro {
+            max-width: 700px;
+            margin: 0 auto 35px;
+            text-align: center;
+        }
+
+        .contact-intro h3 {
+            color: white;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .contact-intro p {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .contact-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 28px 20px;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-7px);
+            border-color: #38bdf8;
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.08);
+        }
+
+        .contact-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            font-size: 28px;
+            margin-bottom: 17px;
+        }
+
+        .contact-card h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .contact-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        .contact-action {
+            color: #38bdf8;
+            font-size: 12px;
+            margin-top: 13px;
+            font-weight: bold;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            border-top: 1px solid #1e293b;
+            background: #0b1220;
+            padding: 45px 20px 20px;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 35px;
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo .bb-logo {
+            width: 105px;
+            height: 45px;
+        }
+
+        .footer-brand h3 {
+            color: white;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .footer-social {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-social:hover {
+            color: #38bdf8;
+            border-color: #38bdf8;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-bottom p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .back-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid #334155;
+            padding: 7px 12px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .back-top:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 700px) {
+
+            .nav-container {
+                padding: 10px 15px;
+            }
+
+            .bb-logo {
+                width: 90px;
+                height: 42px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #0f172a;
+                flex-direction: column;
+                gap: 0;
+                border-bottom: 1px solid #1e293b;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                text-align: center;
+                padding: 15px;
+                border-top: 1px solid #1e293b;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 70px 20px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero h2 {
+                font-size: 19px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-divider {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .focus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-project {
+                grid-column: span 1;
+            }
+
+            .featured-badge {
+                position: static;
+                display: inline-block;
+                margin-bottom: 15px;
+                width: fit-content;
+            }
+
+            .project-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .project-link {
+                width: 100%;
+                text-align: center;
+            }
+
+            .education-wrapper::before {
+                left: 17px;
+            }
+
+            .education-item {
+                padding-left: 50px;
+            }
+
+            .education-dot {
+                left: 4px;
+            }
+
+            .education-box {
+                padding: 20px;
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-brand {
+                max-width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 260px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="nav-container">
+
+            <div class="logo">
+
+                <svg
+                    class="bb-logo"
+                    viewBox="0 0 150 55"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-label="BB logo">
+
+                    <path
+                        d="M18 39 C45 58, 112 48, 132 16"
+                        fill="none"
+                        stroke="#38bdf8"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                    />
+
+                    <text
+                        x="28"
+                        y="40"
+                        font-family="Arial, sans-serif"
+                        font-size="38"
+                        font-weight="800"
+                        fill="white">
+                        B
+                    </text>
+
+                    <text
+                        x="62"
+                        y="40"
+                        font-family="Arial, sans-serif"
+                        font-size="38"
+                        font-weight="800"
+                        fill="#38bdf8">
+                        B
+                    </text>
+
+                    <path
+                        d="M119 7 L121 13 L127 15 L121 17 L119 23 L117 17 L111 15 L117 13 Z"
+                        fill="#38bdf8"
+                    />
+
+                    <rect
+                        x="16"
+                        y="8"
+                        width="5"
+                        height="5"
+                        fill="#38bdf8"
+                    />
+
+                    <rect
+                        x="23"
+                        y="4"
+                        width="7"
+                        height="7"
+                        fill="#38bdf8"
+                    />
+
+                    <rect
+                        x="27"
+                        y="13"
+                        width="5"
+                        height="5"
+                        fill="#38bdf8"
+                    />
+
+                    <circle
+                        cx="130"
+                        cy="39"
+                        r="4"
+                        fill="#38bdf8"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <div
+                class="menu-btn"
+                id="menuBtn">
+                ☰
+            </div>
+
+
+            <ul
+                class="nav-menu"
+                id="navMenu">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#education">Education</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section
+        class="hero"
+        id="home">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                ✨ MCA Student • Project Learner
+            </div>
+
+            <div class="hero-welcome">
+                👋 Welcome to my portfolio
+            </div>
+
+            <h1>
+                Hi, I'm
+                <span>
+                    Bhagyashree B
+                </span>
+            </h1>
+
+            <h2>
+                Aspiring IT Professional
+                <span class="hero-divider">|</span>
+                Project Learner
+            </h2>
+
+            <p>
+                I learn technology by building academic and personal
+                projects. My interests include programming, web
+                development, AI, machine learning, and computer vision.
+            </p>
+
+            <div class="hero-focus">
+
+                <span>AI</span>
+                <span>Web Development</span>
+                <span>Computer Vision</span>
+
+            </div>
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#projects"
+                    class="btn btn-primary">
+                    View My Projects
+                </a>
+
+                <a
+                    href="resume.pdf"
+                    class="btn btn-outline"
+                    target="_blank">
+                    View Resume
+                </a>
+
+                <a
+                    href="https://github.com/bhagya2026"
+                    class="btn btn-outline"
+                    target="_blank">
+                    GitHub
+                </a>
+
+            </div>
+
+            <div class="hero-chips">
+
+                <div class="chip">
+                    8 GitHub Projects
+                </div>
+
+                <div class="chip">
+                    MCA Student
+                </div>
+
+                <div class="chip">
+                    Learning & Building
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                About <span>Me</span>
+            </h2>
+
+            <div class="about-intro">
+
+                <p>
+                    I am an MCA student with a background in
+                    <strong>Computer Science and Mathematics</strong>.
+                    I enjoy learning technology through hands-on
+                    projects and exploring how different technologies
+                    can be used to solve practical problems.
+                </p>
+
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-card">
+
+                    <div class="about-icon">🎓</div>
+
+                    <h3>Education</h3>
+
+                    <p>
+                        Currently pursuing
+                        <strong>MCA</strong>.
+                    </p>
+
+                    <ul>
+                        <li>B.Sc. Computer Science</li>
+                        <li>Mathematics background</li>
+                        <li>Academic project experience</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <div class="about-icon">💡</div>
+
+                    <h3>Interests</h3>
+
+                    <p>
+                        Areas I am exploring through learning
+                        and projects.
+                    </p>
+
+                    <ul>
+                        <li>Artificial Intelligence</li>
+                        <li>Web Development</li>
+                        <li>Computer Vision</li>
+                        <li>Machine Learning</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <div class="about-icon">🚀</div>
+
+                    <h3>My Approach</h3>
+
+                    <p>
+                        I believe in learning by building
+                        and improving step by step.
+                    </p>
+
+                    <ul>
+                        <li>Hands-on project learning</li>
+                        <li>Experimenting with technologies</li>
+                        <li>Improving programming skills</li>
+                        <li>Learning from challenges</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CURRENT FOCUS ================= -->
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Current <span>Focus</span>
+            </h2>
+
+            <div class="focus-grid">
+
+                <div class="focus-card">
+
+                    <div class="focus-icon">🤖</div>
+
+                    <h3>AI & Machine Learning</h3>
+
+                    <p>
+                        Exploring artificial intelligence and machine
+                        learning concepts through academic projects
+                        and practical experiments.
+                    </p>
+
+                </div>
+
+
+                <div class="focus-card">
+
+                    <div class="focus-icon">🌐</div>
+
+                    <h3>Web Development</h3>
+
+                    <p>
+                        Learning front-end and back-end technologies
+                        while developing practical web-based projects.
+                    </p>
+
+                </div>
+
+
+                <div class="focus-card">
+
+                    <div class="focus-icon">👁️</div>
+
+                    <h3>Computer Vision</h3>
+
+                    <p>
+                        Exploring image processing, object detection,
+                        segmentation, and computer vision techniques.
+                    </p>
+
+                </div>
+
+
+                <div class="focus-card">
+
+                    <div class="focus-icon">☕</div>
+
+                    <h3>Java & Programming</h3>
+
+                    <p>
+                        Building programming fundamentals and
+                        understanding object-oriented programming
+                        through Java projects.
+                    </p>
+
+                </div>
+
+
+                <div class="focus-card">
+
+                    <div class="focus-icon">🐍</div>
+
+                    <h3>Python & AI</h3>
+
+                    <p>
+                        Practicing Python programming and exploring
+                        its use in machine learning, image processing,
+                        and AI projects.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SKILLS ================= -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Skills & <span>Technologies</span>
+            </h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+
+                    <div class="skill-heading">
+
+                        <div class="skill-icon">💻</div>
+
+                        <h3>Programming</h3>
+
+                    </div>
+
+                    <div class="skill-tags">
+
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">JavaScript</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="skill-heading">
+
+                        <div class="skill-icon">🌐</div>
+
+                        <h3>Web Development</h3>
+
+                    </div>
+
+                    <div class="skill-tags">
+
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">Bootstrap</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Django</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="skill-heading">
+
+                        <div class="skill-icon">🤖</div>
+
+                        <h3>AI & Computer Vision</h3>
+
+                    </div>
+
+                    <div class="skill-tags">
+
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">OpenCV</span>
+                        <span class="skill-tag">Image Processing</span>
+                        <span class="skill-tag">AI Concepts</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="skill-heading">
+
+                        <div class="skill-icon">🛠️</div>
+
+                        <h3>Database & Tools</h3>
+
+                    </div>
+
+                    <div class="skill-tags">
+
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PROJECTS ================= -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                My <span>Projects</span>
+            </h2>
+
+            <div class="projects-grid">
+
+                <div class="project-card featured-project">
+
+                    <div class="featured-badge">
+                        ⭐ Featured Project
+                    </div>
+
+                    <div class="project-top">
+
+                        <div class="project-icon">🤖</div>
+
+                        <div>
+
+                            <div class="project-category">
+                                AI & Web Development
+                            </div>
+
+                            <h3>
+                                AITS AI Assistant
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        An AI-powered college website chatbot developed
+                        for Aadhya Institute of Technology and Sciences
+                        (AITS). It combines a college knowledge base,
+                        AI integration, database-driven retrieval,
+                        validation, security measures, and fallback
+                        responses.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>Python</span>
+                        <span>Django</span>
+                        <span>SQLite</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>OpenAI API</span>
+
+                    </div>
+
+                    <div class="project-footer">
+
+                        <div class="project-type">
+                            Academic / Personal Project
+                        </div>
+
+                        <a
+                            href="https://github.com/bhagya2026/AITS-AI-Assistant"
+                            class="project-link"
+                            target="_blank">
+                            View on GitHub →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">🪙</div>
+
+                        <div>
+
+                            <div class="project-category">
+                                Digital Image Processing
+                            </div>
+
+                            <h3>
+                                Coin Detection and Counting
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        A computer vision project that detects and counts
+                        coins in images using image processing techniques
+                        such as circle detection, segmentation, morphology,
+                        and object separation.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>Python</span>
+                        <span>OpenCV</span>
+                        <span>Hough Circles</span>
+                        <span>Watershed</span>
+                        <span>Otsu</span>
+
+                    </div>
+
+                    <div class="project-footer">
+
+                        <div class="project-type">
+                            Academic Project
+                        </div>
+
+                        <a
+                            href="https://github.com/bhagya2026/Coin_Detection_Project"
+                            class="project-link"
+                            target="_blank">
+                            GitHub →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">✍️</div>
+
+                        <div>
+
+                            <div class="project-category">
+                                Machine Learning
+                            </div>
+
+                            <h3>
+                                Handwritten Medical Prescription Recognition
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        A machine learning project exploring handwritten
+                        medical prescription image classification using
+                        preprocessing, HOG features, and Support Vector
+                        Machine techniques.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>Python</span>
+                        <span>OpenCV</span>
+                        <span>HOG</span>
+                        <span>SVM</span>
+                        <span>Machine Learning</span>
+
+                    </div>
+
+                    <div class="project-footer">
+
+                        <div class="project-type">
+                            Academic Project
+                        </div>
+
+                        <a
+                            href="https://github.com/bhagya2026/Handwritten-Medical-Prescription-ML"
+                            class="project-link"
+                            target="_blank">
+                            GitHub →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">🩸</div>
+
+                        <div>
+
+                            <div class="project-category">
+                                Web Development
+                            </div>
+
+                            <h3>
+                                Blood Bank Management System
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        An academic web-based project for managing blood
+                        donors, patients, blood inventory, blood requests,
+                        and issue records.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Bootstrap</span>
+
+                    </div>
+
+                    <div class="project-footer">
+
+                        <div class="project-type">
+                            Academic Project
+                        </div>
+
+                        <a
+                            href="https://github.com/bhagya2026/Blood-bank-management-system"
+                            class="project-link"
+                            target="_blank">
+                            GitHub →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">💳</div>
+
+                        <div>
+
+                            <div class="project-category">
+                                Java & OOP
+                            </div>
+
+                            <h3>
+                                ATM Simulator
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        A basic Java-based ATM simulation project created
+                        to practice object-oriented programming concepts
+                        and simple banking operations.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>Java</span>
+                        <span>OOP</span>
+
+                    </div>
+
+                    <div class="project-footer">
+
+                        <div class="project-type">
+                            Java Project
+                        </div>
+
+                        <a
+                            href="https://github.com/bhagya2026/atm-simulator-java"
+                            class="project-link"
+                            target="_blank">
+                            GitHub →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">🏧</div>
+
+                        <div>
+
+                            <div class="project-category">
+                                Front-End Project
+                            </div>
+
+                            <h3>
+                                ATM Mechanism
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        A web-based ATM interface created to practice
+                        front-end development and interactive user
+                        interface design.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+
+                    </div>
+
+                    <div class="project-footer">
+
+                        <div class="project-type">
+                            Front-End Project
+                        </div>
+
+                        <a
+                            href="https://github.com/bhagya2026/ATM-Mechanism"
+                            class="project-link"
+                            target="_blank">
+                            GitHub →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">🧮</div>
+
+                        <div>
+
+                            <div class="project-category">
+                                Front-End Project
+                            </div>
+
+                            <h3>
+                                Neon Calculator
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        A visually styled calculator interface created
+                        using front-end web technologies with a neon
+                        inspired design.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+
+                    </div>
+
+                    <div class="project-footer">
+
+                        <div class="project-type">
+                            Front-End Project
+                        </div>
+
+                        <a
+                            href="https://github.com/bhagya2026/Neon-Calculator"
+                            class="project-link"
+                            target="_blank">
+                            GitHub →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-card">
+
+                    <div class="project-top">
+
+                        <div class="project-icon">📝</div>
+
+                        <div>
+
+                            <div class="project-category">
+                                Front-End Project
+                            </div>
+
+                            <h3>
+                                Quiz App
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        An interactive quiz application created as a
+                        project to practice web interface development
+                        and user interaction.
+                    </p>
+
+                    <div class="project-tech">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+
+                    </div>
+
+                    <div class="project-footer">
+
+                        <div class="project-type">
+                            Front-End Project
+                        </div>
+
+                        <a
+                            href="https://github.com/bhagya2026/quiz-app"
+                            class="project-link"
+                            target="_blank">
+                            GitHub →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CURRENTLY LEARNING ================= -->
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Currently <span>Learning</span>
+            </h2>
+
+            <div class="learning-grid">
+
+                <div class="learning-item">Java</div>
+                <div class="learning-item">Python</div>
+                <div class="learning-item">Django</div>
+                <div class="learning-item">AI</div>
+                <div class="learning-item">Computer Vision</div>
+                <div class="learning-item">Machine Learning</div>
+                <div class="learning-item">Git & GitHub</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= EDUCATION ================= -->
+
+    <section id="education">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                My <span>Education</span>
+            </h2>
+
+            <div class="education-wrapper">
+
+                <div class="education-item">
+
+                    <div class="education-dot">
+                        🎓
+                    </div>
+
+                    <div class="education-box">
+
+                        <div class="education-status">
+                            CURRENTLY PURSUING
+                        </div>
+
+                        <h3>
+                            Master of Computer Applications (MCA)
+                        </h3>
+
+                        <div class="education-degree">
+                            Postgraduate Degree
+                        </div>
+
+                        <p class="education-description">
+                            Currently pursuing MCA and building practical
+                            knowledge through academic, programming,
+                            web development, AI, and computer vision projects.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="education-item">
+
+                    <div class="education-dot">
+                        🎓
+                    </div>
+
+                    <div class="education-box">
+
+                        <div class="education-status">
+                            COMPLETED
+                        </div>
+
+                        <h3>
+                            Bachelor of Science (B.Sc.)
+                        </h3>
+
+                        <div class="education-degree">
+                            Computer Science & Mathematics
+                        </div>
+
+                        <p class="education-description">
+                            Undergraduate background in Computer Science
+                            and Mathematics, providing a foundation for
+                            programming, problem solving, and technical learning.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CERTIFICATIONS ================= -->
+
+    <section>
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Certifications &
+                <span>Workshops</span>
+            </h2>
+
+            <div class="cert-grid">
+
+                <div class="cert-card">
+
+                    <div class="cert-icon">
+                        🐍
+                    </div>
+
+                    <h3>
+                        Python Project
+                    </h3>
+
+                    <p>
+                        Completed a Python Rock Paper Scissors project
+                        as part of practical programming learning at
+                        Besant Technologies.
+                    </p>
+
+                    <span class="cert-label">
+                        BESANT TECHNOLOGIES
+                    </span>
+
+                </div>
+
+
+                <div class="cert-card">
+
+                    <div class="cert-icon">
+                        🔐
+                    </div>
+
+                    <h3>
+                        Ethical Hacking Workshop
+                    </h3>
+
+                    <p>
+                        Participated in a 5-day ethical hacking workshop
+                        and explored basic cybersecurity concepts and
+                        security practices.
+                    </p>
+
+                    <span class="cert-label">
+                        5-DAY WORKSHOP
+                    </span>
+
+                </div>
+
+
+                <div class="cert-card">
+
+                    <div class="cert-icon">
+                        🏆
+                    </div>
+
+                    <h3>
+                        Academic Workshops & Learning
+                    </h3>
+
+                    <p>
+                        Participated in academic workshops and project-based
+                        learning activities to strengthen practical technical
+                        knowledge.
+                    </p>
+
+                    <span class="cert-label">
+                        ACADEMIC LEARNING
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Get In <span>Touch</span>
+            </h2>
+
+            <div class="contact-intro">
+
+                <h3>
+                    Let's Connect
+                </h3>
+
+                <p>
+                    I am always interested in learning, exploring
+                    new technologies, and connecting with people
+                    who share an interest in technology and projects.
+                </p>
+
+            </div>
+
+
+            <div class="contact-grid">
+
+                <a
+                    href="mailto:bhagyaharsha2026@gmail.com"
+                    class="contact-card">
+
+                    <div class="contact-icon">
+                        📧
+                    </div>
+
+                    <h3>
+                        Email
+                    </h3>
+
+                    <p>
+                        bhagyaharsha2026@gmail.com
+                    </p>
+
+                    <div class="contact-action">
+                        Send an Email →
+                    </div>
+
+                </a>
+
+
+                <a
+                    href="https://www.linkedin.com/in/bhagyashree-b/"
+                    class="contact-card"
+                    target="_blank">
+
+                    <div class="contact-icon">
+                        💼
+                    </div>
+
+                    <h3>
+                        LinkedIn
+                    </h3>
+
+                    <p>
+                        Connect with me professionally
+                    </p>
+
+                    <div class="contact-action">
+                        View LinkedIn →
+                    </div>
+
+                </a>
+
+
+                <a
+                    href="https://github.com/bhagya2026"
+                    class="contact-card"
+                    target="_blank">
+
+                    <div class="contact-icon">
+                        💻
+                    </div>
+
+                    <h3>
+                        GitHub
+                    </h3>
+
+                    <p>
+                        Explore my projects and code
+                    </p>
+
+                    <div class="contact-action">
+                        View GitHub →
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-main">
+
+
+                <!-- BRAND -->
+
+                <div class="footer-brand">
+
+                    <div class="footer-logo">
+
+                        <svg
+                            class="bb-logo"
+                            viewBox="0 0 150 55"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-label="BB logo">
+
+                            <path
+                                d="M18 39 C45 58, 112 48, 132 16"
+                                fill="none"
+                                stroke="#38bdf8"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+
+                            <text
+                                x="28"
+                                y="40"
+                                font-family="Arial, sans-serif"
+                                font-size="38"
+                                font-weight="800"
+                                fill="white">
+                                B
+                            </text>
+
+                            <text
+                                x="62"
+                                y="40"
+                                font-family="Arial, sans-serif"
+                                font-size="38"
+                                font-weight="800"
+                                fill="#38bdf8">
+                                B
+                            </text>
+
+                            <path
+                                d="M119 7 L121 13 L127 15 L121 17 L119 23 L117 17 L111 15 L117 13 Z"
+                                fill="#38bdf8"
+                            />
+
+                            <rect
+                                x="16"
+                                y="8"
+                                width="5"
+                                height="5"
+                                fill="#38bdf8"
+                            />
+
+                            <rect
+                                x="23"
+                                y="4"
+                                width="7"
+                                height="7"
+                                fill="#38bdf8"
+                            />
+
+                            <rect
+                                x="27"
+                                y="13"
+                                width="5"
+                                height="5"
+                                fill="#38bdf8"
+                            />
+
+                            <circle
+                                cx="130"
+                                cy="39"
+                                r="4"
+                                fill="#38bdf8"
+                            />
+
+                        </svg>
+
+                    </div>
+
+
+                    <h3>
+                        Bhagyashree B
+                    </h3>
+
+                    <p>
+                        MCA Student | Aspiring IT Professional |
+                        Project Learner
+                    </p>
+
+                    <p>
+                        Learning, building, and improving
+                        step by step.
+                    </p>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+
+                <div class="footer-column">
+
+                    <h4>
+                        Quick Links
+                    </h4>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#home">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#about">
+                                About
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#projects">
+                                Projects
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#skills">
+                                Skills
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#education">
+                                Education
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CONNECT -->
+
+                <div class="footer-column">
+
+                    <h4>
+                        Connect With Me
+                    </h4>
+
+                    <div class="footer-socials">
+
+                        <a
+                            href="mailto:bhagyaharsha2026@gmail.com"
+                            class="footer-social"
+                            title="Email">
+                            📧
+                        </a>
+
+                        <a
+                            href="https://www.linkedin.com/in/bhagyashree-b/"
+                            class="footer-social"
+                            target="_blank"
+                            title="LinkedIn">
+                            💼
+                        </a>
+
+                        <a
+                            href="https://github.com/bhagya2026"
+                            class="footer-social"
+                            target="_blank"
+                            title="GitHub">
+                            💻
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Bhagyashree B. All rights reserved.
+                </p>
+
+                <a
+                    href="#home"
+                    class="back-top">
+                    Back to Top ↑
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navMenu =
+            document.getElementById("navMenu");
+
+
+        menuBtn.addEventListener(
+            "click",
+            function () {
+
+                navMenu.classList.toggle("active");
+
+            }
+        );
+
+
+        const navLinks =
+            document.querySelectorAll("#navMenu a");
+
+
+        navLinks.forEach(
+            function (link) {
+
+                link.addEventListener(
+                    "click",
+                    function () {
+
+                        navMenu.classList.remove("active");
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
