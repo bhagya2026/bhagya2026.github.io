@@ -9,6 +9,10 @@
         name="viewport"
         content="width=device-width, initial-scale=1.0">
 
+    <meta
+        name="description"
+        content="Bhagyashree B - MCA Student, Aspiring IT Professional and Project Learner">
+
     <title>
         Bhagyashree B | MCA Student Portfolio
     </title>
@@ -22,1139 +26,2079 @@
             scroll-behavior: smooth;
         }
 
+        :root {
+            --bg: #0f172a;
+            --bg-secondary: #111c31;
+            --card: #1e293b;
+            --card-hover: #24344d;
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-dark: #0284c7;
+            --border: #334155;
+            --nav-bg: rgba(15, 23, 42, 0.94);
+        }
+
+        body.light-theme {
+
+            --bg: #f8fafc;
+            --bg-secondary: #eef6ff;
+            --card: #ffffff;
+            --card-hover: #f0f9ff;
+            --text: #0f172a;
+            --text-secondary: #334155;
+            --muted: #64748b;
+            --accent: #0284c7;
+            --accent-dark: #0369a1;
+            --border: #cbd5e1;
+            --nav-bg: rgba(248, 250, 252, 0.94);
+
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: #cbd5e1;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: var(--bg);
+            color: var(--text);
+
             line-height: 1.6;
+
+            transition:
+                background 0.3s ease,
+                color 0.3s ease;
+
         }
 
-        section {
-            padding: 80px 0;
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 0 20px;
+        button {
+            font-family: inherit;
         }
 
-        .section-title {
-            text-align: center;
-            font-size: 32px;
-            color: white;
-            margin-bottom: 40px;
+        /* =========================
+           SCROLL PROGRESS
+        ========================= */
+
+        .scroll-progress {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 0%;
+            height: 3px;
+
+            background: var(--accent);
+
+            z-index: 3000;
+
+            box-shadow:
+                0 0 10px rgba(56, 189, 248, 0.45);
+
+            transition:
+                width 0.05s linear;
+
         }
 
-        .section-title span {
-            color: #38bdf8;
-        }
-
-
-        /* ================= NAVBAR ================= */
+        /* =========================
+           NAVBAR
+        ========================= */
 
         nav {
+
             position: sticky;
+
             top: 0;
-            z-index: 1000;
-            background: rgba(15, 23, 42, 0.95);
-            border-bottom: 1px solid #1e293b;
-            backdrop-filter: blur(10px);
+
+            width: 100%;
+
+            background: var(--nav-bg);
+
+            backdrop-filter: blur(14px);
+
+            border-bottom:
+                1px solid var(--border);
+
+            z-index: 2000;
+
         }
 
         .nav-container {
-            max-width: 1100px;
+
+            max-width: 1150px;
+
             margin: auto;
-            padding: 12px 20px;
+
+            padding:
+                0 24px;
+
+            height: 72px;
+
             display: flex;
-            justify-content: space-between;
+
             align-items: center;
+
+            justify-content: space-between;
+
         }
 
         .logo {
+
             display: flex;
+
             align-items: center;
+
             height: 50px;
+
         }
 
         .bb-logo {
+
             width: 105px;
             height: 45px;
+
             display: block;
+
         }
 
         .nav-menu {
-            display: flex;
+
             list-style: none;
-            gap: 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 28px;
+
         }
 
         .nav-menu a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
+
+            color: var(--text-secondary);
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition:
+                color 0.25s ease;
+
         }
 
         .nav-menu a:hover {
-            color: #38bdf8;
+
+            color: var(--accent);
+
+        }
+
+        .nav-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+        .theme-btn {
+
+            border: 1px solid var(--border);
+
+            background: var(--card);
+
+            color: var(--text);
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            font-size: 17px;
+
+            transition:
+                transform 0.25s ease,
+                border 0.25s ease,
+                background 0.25s ease;
+
+        }
+
+        .theme-btn:hover {
+
+            transform: rotate(15deg) scale(1.05);
+
+            border-color:
+                var(--accent);
+
         }
 
         .menu-btn {
+
             display: none;
-            font-size: 28px;
-            color: #38bdf8;
+
+            color: var(--text);
+
+            font-size: 27px;
+
             cursor: pointer;
+
         }
 
+        /* =========================
+           GENERAL
+        ========================= */
 
-        /* ================= HERO ================= */
+        .container {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding:
+                0 24px;
+
+        }
+
+        section {
+
+            padding:
+                80px 0;
+
+        }
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 45px;
+
+        }
+
+        .section-title h2 {
+
+            font-size: 34px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .section-title p {
+
+            color: var(--muted);
+
+            max-width: 650px;
+
+            margin: auto;
+
+        }
+
+        /* =========================
+           HERO
+        ========================= */
 
         .hero {
-            min-height: 90vh;
+
+            min-height: 0;
+
+            height: auto;
+
+            padding-top: 65px;
+            padding-bottom: 10px;
+
             display: flex;
-            align-items: center;
+
+            align-items: flex-start;
+
             justify-content: center;
+
             text-align: center;
-            padding: 80px 20px;
+
             position: relative;
+
             overflow: hidden;
+
         }
 
         .hero::before {
+
             content: "";
+
             position: absolute;
-            width: 450px;
-            height: 450px;
-            background: rgba(56, 189, 248, 0.08);
+
+            width: 420px;
+            height: 420px;
+
             border-radius: 50%;
+
+            background:
+                rgba(56, 189, 248, 0.08);
+
             filter: blur(80px);
-            top: 10%;
+
+            top: 30px;
             left: 50%;
-            transform: translateX(-50%);
+
+            transform:
+                translateX(-50%);
+
             pointer-events: none;
+
         }
 
         .hero-content {
-            max-width: 850px;
+
             position: relative;
+
             z-index: 1;
+
+            width: 100%;
+
         }
 
-        .hero-badge {
+        .hero-label {
+
             display: inline-block;
-            padding: 8px 18px;
-            border: 1px solid #334155;
-            border-radius: 30px;
-            background: rgba(30, 41, 59, 0.7);
-            color: #38bdf8;
-            font-size: 14px;
-            margin-bottom: 22px;
-        }
 
-        .hero-welcome {
-            color: #94a3b8;
-            font-size: 17px;
-            margin-bottom: 10px;
+            padding:
+                7px 16px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 30px;
+
+            color: var(--accent);
+
+            background:
+                rgba(56, 189, 248, 0.06);
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 20px;
+
         }
 
         .hero h1 {
-            font-size: 56px;
-            color: white;
-            margin-bottom: 12px;
-            letter-spacing: -1px;
+
+            font-size: clamp(
+                42px,
+                7vw,
+                72px
+            );
+
+            line-height: 1.05;
+
+            margin-bottom: 14px;
+
+            letter-spacing: -2px;
+
         }
 
         .hero h1 span {
-            color: #38bdf8;
-            text-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+
+            color: var(--accent);
+
         }
 
-        .hero h2 {
-            font-size: 24px;
-            color: #cbd5e1;
-            margin-bottom: 22px;
-            font-weight: 500;
+        .hero-subtitle {
+
+            color: var(--text-secondary);
+
+            font-size: 20px;
+
+            font-weight: 600;
+
+            margin-bottom: 14px;
+
         }
 
-        .hero-divider {
-            color: #38bdf8;
-            margin: 0 8px;
-        }
+        .hero-description {
 
-        .hero p {
-            color: #94a3b8;
-            max-width: 720px;
-            margin: auto;
+            max-width: 780px;
+
+            margin: 0 auto;
+
+            color: var(--text-secondary);
+
             font-size: 17px;
+
+            line-height: 1.8;
+
+            font-weight: 400;
+
         }
 
-        .hero-focus {
+        .focus-pills {
+
             display: flex;
+
             justify-content: center;
+
             flex-wrap: wrap;
+
             gap: 10px;
-            margin-top: 25px;
+
+            margin-top: 17px;
+
+            margin-bottom: 0;
+
         }
 
-        .hero-focus span {
-            color: #cbd5e1;
-            font-size: 14px;
-            padding: 7px 14px;
+        .focus-pills span {
+
+            padding:
+                7px 14px;
+
+            border:
+                1px solid var(--border);
+
             border-radius: 20px;
-            background: #1e293b;
-            border: 1px solid #334155;
+
+            background:
+                var(--card);
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
         }
 
         .hero-buttons {
-            margin-top: 30px;
+
             display: flex;
+
             justify-content: center;
-            gap: 12px;
+
             flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 22px;
+
         }
 
         .btn {
-            display: inline-block;
-            padding: 12px 22px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding:
+                11px 20px;
+
             border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-            border: 1px solid #38bdf8;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            border:
+                1px solid transparent;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease,
+                border 0.25s ease;
+
+        }
+
+        .btn:hover {
+
+            transform:
+                translateY(-2px);
+
         }
 
         .btn-primary {
-            background: #38bdf8;
-            color: #0f172a;
+
+            background:
+                var(--accent);
+
+            color: #07111f;
+
         }
 
         .btn-primary:hover {
-            background: #7dd3fc;
-            transform: translateY(-3px);
+
+            background:
+                #67d3ff;
+
         }
 
         .btn-outline {
-            color: #38bdf8;
-            background: transparent;
+
+            border:
+                1px solid var(--border);
+
+            color: var(--text);
+
+            background:
+                transparent;
+
         }
 
         .btn-outline:hover {
-            background: #38bdf8;
-            color: #0f172a;
-            transform: translateY(-3px);
+
+            border-color:
+                var(--accent);
+
+            color:
+                var(--accent);
+
         }
 
+        .btn-github {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--card);
+
+            color:
+                var(--text);
+
+        }
+
+        .btn-github:hover {
+
+            border-color:
+                var(--accent);
+
+        }
+
+        /* VERY SMALL GAP HERE */
+
         .hero-chips {
-            margin-top: 30px;
+
             display: flex;
+
             justify-content: center;
-            gap: 10px;
+
             flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 4px;
+
         }
 
         .chip {
-            background: #1e293b;
-            color: #94a3b8;
-            padding: 7px 13px;
-            border-radius: 20px;
-            border: 1px solid #334155;
-            font-size: 13px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            padding:
+                5px 10px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 15px;
+
         }
 
-
-        /* ================= ABOUT ================= */
+        /* =========================
+           ABOUT
+        ========================= */
 
         .about-intro {
+
             max-width: 800px;
-            margin: 0 auto 40px;
+
+            margin:
+                0 auto 35px;
+
             text-align: center;
-        }
 
-        .about-intro p {
-            color: #94a3b8;
-            font-size: 17px;
-        }
+            color: var(--text-secondary);
 
-        .about-intro strong {
-            color: #38bdf8;
+            font-size: 16px;
+
+            line-height: 1.8;
+
         }
 
         .about-grid {
+
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
         }
 
-        .about-card {
-            background: #1e293b;
-            border: 1px solid #334155;
+        .card {
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
             border-radius: 14px;
-            padding: 30px 24px;
-            transition: 0.3s;
+
+            padding: 25px;
+
+            transition:
+                transform 0.3s ease,
+                border 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+
         }
 
-        .about-card:hover {
-            transform: translateY(-6px);
-            border-color: #38bdf8;
+        .card:hover {
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                var(--accent);
+
+            background:
+                var(--card-hover);
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.15);
+
         }
 
-        .about-icon {
-            width: 52px;
-            height: 52px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid #334155;
-            border-radius: 12px;
-            font-size: 25px;
-            margin-bottom: 18px;
+        .card-icon {
+
+            font-size: 28px;
+
+            margin-bottom: 15px;
+
         }
 
-        .about-card h3 {
-            color: white;
-            font-size: 20px;
-            margin-bottom: 12px;
+        .card h3 {
+
+            font-size: 18px;
+
+            margin-bottom: 9px;
+
         }
 
-        .about-card p {
-            color: #94a3b8;
-            font-size: 15px;
+        .card p {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
         }
 
-        .about-card ul {
-            list-style: none;
-            margin-top: 10px;
-        }
-
-        .about-card li {
-            color: #94a3b8;
-            margin-bottom: 7px;
-            font-size: 15px;
-        }
-
-        .about-card li::before {
-            content: "•";
-            color: #38bdf8;
-            margin-right: 8px;
-        }
-
-
-        /* ================= CURRENT FOCUS ================= */
+        /* =========================
+           CURRENT FOCUS
+        ========================= */
 
         .focus-grid {
+
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 16px;
+
         }
 
         .focus-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 14px;
-            padding: 30px 20px;
+
             text-align: center;
-            transition: 0.3s;
+
+            padding: 25px 15px;
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 14px;
+
+            transition:
+                transform 0.3s ease,
+                border 0.3s ease;
+
         }
 
         .focus-card:hover {
-            transform: translateY(-6px);
-            border-color: #38bdf8;
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                var(--accent);
+
         }
 
-        .focus-icon {
-            width: 55px;
-            height: 55px;
-            margin: 0 auto 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid #334155;
-            border-radius: 14px;
-            font-size: 28px;
+        .focus-card .icon {
+
+            font-size: 30px;
+
+            margin-bottom: 12px;
+
         }
 
         .focus-card h3 {
-            color: white;
-            margin-bottom: 10px;
-            font-size: 19px;
-        }
 
-        .focus-card p {
-            color: #94a3b8;
             font-size: 15px;
+
         }
 
-
-        /* ================= SKILLS ================= */
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-            max-width: 950px;
-            margin: auto;
-        }
-
-        .skill-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 14px;
-            padding: 25px;
-            transition: 0.3s;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
-        }
-
-        .skill-heading {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .skill-icon {
-            width: 45px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid #334155;
-            font-size: 22px;
-        }
-
-        .skill-heading h3 {
-            color: white;
-            font-size: 19px;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-        }
-
-        .skill-tag {
-            padding: 7px 13px;
-            border-radius: 18px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            color: #cbd5e1;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        .skill-tag:hover {
-            color: #38bdf8;
-            border-color: #38bdf8;
-        }
-
-
-        /* ================= PROJECTS ================= */
+        /* =========================
+           PROJECTS
+        ========================= */
 
         .projects-grid {
+
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+
         }
 
         .project-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 16px;
-            padding: 27px;
-            transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
 
-        .project-card::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 3px;
-            background: transparent;
-            transition: 0.3s;
+            position: relative;
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 15px;
+
+            padding: 26px;
+
+            transition:
+                transform 0.3s ease,
+                border 0.3s ease,
+                box-shadow 0.3s ease;
+
         }
 
         .project-card:hover {
-            transform: translateY(-7px);
-            border-color: #38bdf8;
-            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.08);
+
+            transform:
+                translateY(-5px);
+
+            border-color:
+                var(--accent);
+
+            box-shadow:
+                0 12px 35px
+                rgba(0, 0, 0, 0.16);
+
         }
 
-        .project-card:hover::before {
-            background: #38bdf8;
+        .project-card.featured {
+
+            border-color:
+                rgba(56, 189, 248, 0.55);
+
         }
 
-        .featured-project {
-            grid-column: span 2;
-            border-color: rgba(56, 189, 248, 0.45);
-            background: linear-gradient(135deg, #1e293b, #172033);
-        }
+        .featured-label {
 
-        .featured-project::before {
-            background: #38bdf8;
-        }
+            display: inline-block;
 
-        .featured-badge {
-            position: absolute;
-            top: 18px;
-            right: 18px;
-            padding: 6px 12px;
-            border-radius: 20px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: #38bdf8;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .project-top {
-            display: flex;
-            align-items: center;
-            gap: 12px;
             margin-bottom: 12px;
-        }
 
-        .project-icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid #334155;
-            border-radius: 12px;
-            font-size: 24px;
-        }
+            padding:
+                4px 9px;
 
-        .project-category {
-            color: #38bdf8;
-            font-size: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-        }
-
-        .project-card h3 {
-            color: white;
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: #94a3b8;
-            margin-bottom: 18px;
-            flex-grow: 1;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-bottom: 20px;
-        }
-
-        .project-tech span {
-            color: #cbd5e1;
-            background: #0f172a;
-            border: 1px solid #334155;
             border-radius: 15px;
-            padding: 5px 10px;
-            font-size: 12px;
+
+            background:
+                rgba(56, 189, 248, 0.12);
+
+            color:
+                var(--accent);
+
+            font-size: 11px;
+
+            font-weight: 700;
+
         }
 
-        .project-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-top: auto;
+        .project-title {
+
+            font-size: 20px;
+
+            margin-bottom: 7px;
+
         }
 
         .project-type {
-            color: #64748b;
+
+            color:
+                var(--accent);
+
             font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 12px;
+
+        }
+
+        .project-description {
+
+            color:
+                var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-bottom: 15px;
+
+        }
+
+        .tech-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-bottom: 18px;
+
+        }
+
+        .tech {
+
+            font-size: 11px;
+
+            color:
+                var(--text-secondary);
+
+            background:
+                var(--bg);
+
+            border:
+                1px solid var(--border);
+
+            padding:
+                4px 8px;
+
+            border-radius: 5px;
+
+        }
+
+        .project-footer {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+        }
+
+        .project-label {
+
+            color:
+                var(--muted);
+
+            font-size: 11px;
+
+            font-weight: 600;
+
         }
 
         .project-link {
-            display: inline-block;
-            width: fit-content;
-            padding: 9px 16px;
-            border: 1px solid #38bdf8;
-            border-radius: 7px;
-            color: #38bdf8;
-            text-decoration: none;
+
+            color:
+                var(--accent);
+
             font-size: 13px;
-            font-weight: bold;
-            transition: 0.3s;
+
+            font-weight: 700;
+
         }
 
         .project-link:hover {
-            background: #38bdf8;
-            color: #0f172a;
+
+            text-decoration:
+                underline;
+
         }
 
+        /* =========================
+           SKILLS
+        ========================= */
 
-        /* ================= LEARNING ================= */
+        .skills-grid {
 
-        .learning-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+        }
+
+        .skill-card h3 {
+
+            color:
+                var(--accent);
+
+            margin-bottom: 15px;
+
+            font-size: 17px;
+
+        }
+
+        .skill-items {
+
             display: flex;
-            justify-content: center;
+
             flex-wrap: wrap;
-            gap: 12px;
-            max-width: 850px;
-            margin: auto;
+
+            gap: 8px;
+
         }
 
-        .learning-item {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 20px;
-            padding: 10px 17px;
-            color: #cbd5e1;
-            transition: 0.3s;
-        }
+        .skill-item {
 
-        .learning-item:hover {
-            border-color: #38bdf8;
-            color: #38bdf8;
-        }
+            padding:
+                7px 10px;
 
+            border:
+                1px solid var(--border);
 
-        /* ================= EDUCATION ================= */
+            border-radius: 7px;
 
-        .education-wrapper {
-            max-width: 850px;
-            margin: auto;
-            position: relative;
-        }
-
-        .education-wrapper::before {
-            content: "";
-            position: absolute;
-            left: 25px;
-            top: 10px;
-            bottom: 10px;
-            width: 2px;
-            background: #334155;
-        }
-
-        .education-item {
-            position: relative;
-            padding-left: 70px;
-            margin-bottom: 30px;
-        }
-
-        .education-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .education-dot {
-            position: absolute;
-            left: 12px;
-            top: 28px;
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #0f172a;
-            border: 2px solid #38bdf8;
-            border-radius: 50%;
-            font-size: 13px;
-            z-index: 2;
-        }
-
-        .education-box {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 14px;
-            padding: 25px;
-            transition: 0.3s;
-        }
-
-        .education-box:hover {
-            transform: translateX(5px);
-            border-color: #38bdf8;
-        }
-
-        .education-status {
-            display: inline-block;
-            padding: 5px 11px;
-            border-radius: 15px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            color: #38bdf8;
             font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 12px;
+
+            color:
+                var(--text-secondary);
+
         }
 
-        .education-box h3 {
-            color: white;
-            font-size: 20px;
-            margin-bottom: 8px;
+        /* =========================
+           LEARNING
+        ========================= */
+
+        .learning-box {
+
+            max-width: 850px;
+
+            margin: auto;
+
+            text-align: center;
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 16px;
+
+            padding: 35px;
+
         }
 
-        .education-degree {
-            color: #38bdf8;
-            font-size: 15px;
-            margin-bottom: 8px;
+        .learning-box p {
+
+            color:
+                var(--muted);
+
+            margin-bottom: 22px;
+
         }
 
-        .education-description {
-            color: #94a3b8;
+        .learning-pills {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+        }
+
+        .learning-pills span {
+
+            padding:
+                8px 14px;
+
+            border-radius: 20px;
+
+            border:
+                1px solid var(--border);
+
+            color:
+                var(--text-secondary);
+
+            font-size: 13px;
+
+        }
+
+        /* =========================
+           EDUCATION
+        ========================= */
+
+        .timeline {
+
+            max-width: 800px;
+
+            margin: auto;
+
+            position: relative;
+
+        }
+
+        .timeline::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 0;
+
+            bottom: 0;
+
+            width: 2px;
+
+            background:
+                var(--border);
+
+        }
+
+        .timeline-item {
+
+            position: relative;
+
+            padding-left: 50px;
+
+            margin-bottom: 35px;
+
+        }
+
+        .timeline-dot {
+
+            position: absolute;
+
+            left: 7px;
+
+            top: 5px;
+
+            width: 18px;
+            height: 18px;
+
+            border-radius: 50%;
+
+            background:
+                var(--accent);
+
+            border:
+                4px solid var(--bg);
+
+            box-shadow:
+                0 0 0 2px var(--accent);
+
+        }
+
+        .timeline-label {
+
+            color:
+                var(--accent);
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 5px;
+
+        }
+
+        .timeline-item h3 {
+
+            font-size: 21px;
+
+            margin-bottom: 5px;
+
+        }
+
+        .timeline-item p {
+
+            color:
+                var(--muted);
+
             font-size: 14px;
+
         }
 
-
-        /* ================= CERTIFICATIONS ================= */
+        /* =========================
+           CERTIFICATIONS
+        ========================= */
 
         .cert-grid {
+
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-            max-width: 1000px;
-            margin: auto;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
         }
 
         .cert-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 15px;
-            padding: 28px 24px;
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
 
-        .cert-card::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 3px;
-            background: transparent;
-            transition: 0.3s;
-        }
+            text-align: center;
 
-        .cert-card:hover {
-            transform: translateY(-7px);
-            border-color: #38bdf8;
-            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.08);
-        }
-
-        .cert-card:hover::before {
-            background: #38bdf8;
         }
 
         .cert-icon {
-            width: 55px;
-            height: 55px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid #334155;
-            border-radius: 13px;
-            font-size: 28px;
-            margin-bottom: 20px;
+
+            font-size: 34px;
+
+            margin-bottom: 14px;
+
         }
 
         .cert-card h3 {
-            color: white;
-            font-size: 19px;
-            margin-bottom: 10px;
+
+            font-size: 17px;
+
+            margin-bottom: 8px;
+
         }
 
         .cert-card p {
-            color: #94a3b8;
-            font-size: 14px;
-            margin-bottom: 18px;
+
+            margin-bottom: 12px;
+
         }
 
         .cert-label {
+
             display: inline-block;
-            color: #38bdf8;
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 15px;
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: bold;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            color:
+                var(--accent);
+
         }
 
+        /* =========================
+           CONTACT
+        ========================= */
 
-        /* ================= CONTACT ================= */
+        .contact-box {
 
-        .contact-intro {
-            max-width: 700px;
-            margin: 0 auto 35px;
-            text-align: center;
-        }
+            max-width: 800px;
 
-        .contact-intro h3 {
-            color: white;
-            font-size: 25px;
-            margin-bottom: 10px;
-        }
-
-        .contact-intro p {
-            color: #94a3b8;
-            font-size: 16px;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            max-width: 950px;
             margin: auto;
-        }
 
-        .contact-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
             text-align: center;
-            text-decoration: none;
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 15px;
-            padding: 28px 20px;
-            transition: 0.3s;
+
         }
 
-        .contact-card:hover {
-            transform: translateY(-7px);
-            border-color: #38bdf8;
-            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.08);
+        .contact-box h2 {
+
+            font-size: 34px;
+
+            margin-bottom: 12px;
+
         }
 
-        .contact-icon {
-            width: 58px;
-            height: 58px;
+        .contact-box > p {
+
+            color:
+                var(--muted);
+
+            margin-bottom: 30px;
+
+        }
+
+        .contact-links {
+
             display: flex;
-            align-items: center;
+
             justify-content: center;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid #334155;
-            border-radius: 14px;
-            font-size: 28px;
-            margin-bottom: 17px;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
         }
 
-        .contact-card h3 {
-            color: white;
-            font-size: 18px;
-            margin-bottom: 7px;
-        }
+        .contact-link {
 
-        .contact-card p {
-            color: #94a3b8;
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding:
+                11px 16px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 8px;
+
+            color:
+                var(--text-secondary);
+
             font-size: 13px;
-            word-break: break-word;
+
+            transition:
+                border 0.25s ease,
+                transform 0.25s ease;
+
         }
 
-        .contact-action {
-            color: #38bdf8;
-            font-size: 12px;
-            margin-top: 13px;
-            font-weight: bold;
+        .contact-link:hover {
+
+            border-color:
+                var(--accent);
+
+            transform:
+                translateY(-2px);
+
+            color:
+                var(--accent);
+
         }
 
-
-        /* ================= FOOTER ================= */
+        /* =========================
+           FOOTER
+        ========================= */
 
         footer {
-            border-top: 1px solid #1e293b;
-            background: #0b1220;
-            padding: 45px 20px 20px;
-        }
 
-        .footer-container {
-            max-width: 1100px;
-            margin: auto;
-        }
+            border-top:
+                1px solid var(--border);
 
-        .footer-main {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 40px;
-            padding-bottom: 35px;
+            padding:
+                35px 24px;
+
+            text-align: center;
+
+            background:
+                var(--bg-secondary);
+
         }
 
         .footer-brand {
-            max-width: 350px;
+
+            font-size: 19px;
+
+            font-weight: 800;
+
+            margin-bottom: 5px;
+
         }
 
-        .footer-logo {
-            display: inline-flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
+        .footer-subtitle {
 
-        .footer-logo .bb-logo {
-            width: 105px;
-            height: 45px;
-        }
+            color:
+                var(--muted);
 
-        .footer-brand h3 {
-            color: white;
-            font-size: 21px;
-            margin-bottom: 8px;
-        }
+            font-size: 13px;
 
-        .footer-brand p {
-            color: #64748b;
-            font-size: 14px;
-        }
+            margin-bottom: 18px;
 
-        .footer-column h4 {
-            color: white;
-            font-size: 16px;
-            margin-bottom: 15px;
         }
 
         .footer-links {
-            list-style: none;
-        }
 
-        .footer-links li {
-            margin-bottom: 8px;
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 20px;
+
+            margin-bottom: 18px;
+
         }
 
         .footer-links a {
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
+
+            color:
+                var(--muted);
+
+            font-size: 12px;
+
         }
 
         .footer-links a:hover {
-            color: #38bdf8;
+
+            color:
+                var(--accent);
+
         }
 
-        .footer-socials {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-        }
+        .copyright {
 
-        .footer-social {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border: 1px solid #334155;
-            border-radius: 9px;
-            color: #94a3b8;
-            text-decoration: none;
-            transition: 0.3s;
-        }
+            color:
+                var(--muted);
 
-        .footer-social:hover {
-            color: #38bdf8;
-            border-color: #38bdf8;
-            transform: translateY(-3px);
-        }
+            font-size: 11px;
 
-        .footer-bottom {
-            border-top: 1px solid #1e293b;
-            padding-top: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .footer-bottom p {
-            color: #64748b;
-            font-size: 13px;
         }
 
         .back-top {
-            display: inline-flex;
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            color:
+                var(--accent);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+        /* =========================
+           VEYRA BUTTON
+        ========================= */
+
+        .veyra-button {
+
+            position: fixed;
+
+            right: 24px;
+
+            bottom: 24px;
+
+            width: 58px;
+            height: 58px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid rgba(56, 189, 248, 0.7);
+
+            background:
+                #0b1729;
+
+            color:
+                white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            z-index: 2500;
+
+            box-shadow:
+                0 8px 30px
+                rgba(0, 0, 0, 0.35);
+
+        }
+
+        .veyra-pulse {
+
+            position: absolute;
+
+            inset: -5px;
+
+            border-radius: 50%;
+
+            border:
+                2px solid var(--accent);
+
+            opacity: 0.35;
+
+            animation:
+                veyraPulse 2s infinite;
+
+        }
+
+        @keyframes veyraPulse {
+
+            0% {
+                transform: scale(0.95);
+                opacity: 0.5;
+            }
+
+            70% {
+                transform: scale(1.18);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+        }
+
+        /* =========================
+           VEYRA CHAT
+        ========================= */
+
+        .veyra-chat {
+
+            position: fixed;
+
+            right: 24px;
+
+            bottom: 94px;
+
+            width: 360px;
+
+            height: 500px;
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            z-index: 2499;
+
+            display: none;
+
+            flex-direction: column;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0, 0, 0, 0.35);
+
+        }
+
+        .veyra-chat.open {
+
+            display: flex;
+
+        }
+
+        .veyra-header {
+
+            padding:
+                16px;
+
+            background:
+                #0b1729;
+
+            color:
+                white;
+
+            display: flex;
+
             align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+        .veyra-header-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+        .veyra-avatar {
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(56, 189, 248, 0.15);
+
+            border:
+                1px solid
+                rgba(56, 189, 248, 0.4);
+
+            color:
+                var(--accent);
+
+        }
+
+        .veyra-header h3 {
+
+            font-size: 16px;
+
+        }
+
+        .veyra-status {
+
+            color:
+                #7dd3fc;
+
+            font-size: 10px;
+
+            margin-top: 2px;
+
+        }
+
+        .veyra-close {
+
+            border: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+        }
+
+        .veyra-messages {
+
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 15px;
+
+        }
+
+        .veyra-message {
+
+            max-width: 88%;
+
+            padding:
+                10px 12px;
+
+            border-radius: 12px;
+
+            margin-bottom: 9px;
+
+            font-size: 12px;
+
+            line-height: 1.55;
+
+        }
+
+        .veyra-bot {
+
+            background:
+                var(--bg);
+
+            color:
+                var(--text-secondary);
+
+            border:
+                1px solid var(--border);
+
+        }
+
+        .veyra-user {
+
+            background:
+                var(--accent);
+
+            color:
+                #07111f;
+
+            margin-left: auto;
+
+        }
+
+        .veyra-quick {
+
+            display: flex;
+
             gap: 6px;
-            color: #38bdf8;
-            text-decoration: none;
-            font-size: 13px;
-            border: 1px solid #334155;
-            padding: 7px 12px;
-            border-radius: 7px;
-            transition: 0.3s;
+
+            flex-wrap: wrap;
+
+            padding:
+                9px 12px;
+
+            border-top:
+                1px solid var(--border);
+
         }
 
-        .back-top:hover {
-            background: #38bdf8;
-            color: #0f172a;
-            border-color: #38bdf8;
+        .veyra-quick button {
+
+            border:
+                1px solid var(--border);
+
+            background:
+                transparent;
+
+            color:
+                var(--text-secondary);
+
+            border-radius: 15px;
+
+            padding:
+                5px 8px;
+
+            font-size: 10px;
+
+            cursor: pointer;
+
         }
 
+        .veyra-quick button:hover {
 
-        /* ================= MOBILE ================= */
+            border-color:
+                var(--accent);
+
+            color:
+                var(--accent);
+
+        }
+
+        .veyra-input-area {
+
+            display: flex;
+
+            gap: 8px;
+
+            padding:
+                10px;
+
+            border-top:
+                1px solid var(--border);
+
+        }
+
+        .veyra-input {
+
+            flex: 1;
+
+            min-width: 0;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                var(--bg);
+
+            color:
+                var(--text);
+
+            border-radius: 9px;
+
+            padding:
+                9px 10px;
+
+            outline: none;
+
+            font-size: 12px;
+
+        }
+
+        .veyra-input:focus {
+
+            border-color:
+                var(--accent);
+
+        }
+
+        .veyra-send {
+
+            width: 38px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background:
+                var(--accent);
+
+            color:
+                #07111f;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+        }
+
+        /* =========================
+           LIGHT THEME CHAT
+        ========================= */
+
+        body.light-theme
+        .veyra-button {
+
+            background:
+                #ffffff;
+
+            color:
+                #0f172a;
+
+        }
+
+        /* =========================
+           REDUCED MOTION
+        ========================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                scroll-behavior: auto !important;
+
+                animation-duration:
+                    0.01ms !important;
+
+                animation-iteration-count:
+                    1 !important;
+
+                transition-duration:
+                    0.01ms !important;
+
+            }
+
+        }
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            .about-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+            .focus-grid {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+            }
+
+            .skills-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+            .cert-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
 
         @media (max-width: 700px) {
 
             .nav-container {
-                padding: 10px 15px;
+
+                height: 64px;
+
+                padding:
+                    0 18px;
+
             }
 
             .bb-logo {
+
                 width: 90px;
+
                 height: 42px;
+
             }
 
             .menu-btn {
+
                 display: block;
+
             }
 
             .nav-menu {
-                display: none;
+
                 position: absolute;
-                top: 70px;
+
+                top: 64px;
+
                 left: 0;
-                right: 0;
-                background: #0f172a;
+
+                width: 100%;
+
+                background:
+                    var(--nav-bg);
+
+                backdrop-filter: blur(14px);
+
+                border-bottom:
+                    1px solid var(--border);
+
+                display: none;
+
                 flex-direction: column;
+
+                align-items: flex-start;
+
                 gap: 0;
-                border-bottom: 1px solid #1e293b;
+
+                padding:
+                    10px 18px 15px;
+
             }
 
-            .nav-menu.active {
+            .nav-menu.open {
+
                 display: flex;
+
             }
 
             .nav-menu li {
-                text-align: center;
-                padding: 15px;
-                border-top: 1px solid #1e293b;
+
+                width: 100%;
+
+            }
+
+            .nav-menu a {
+
+                display: block;
+
+                padding:
+                    10px 0;
+
             }
 
             .hero {
-                min-height: auto;
-                padding: 70px 20px;
+
+                min-height: 0;
+
+                height: auto;
+
+                padding:
+                    55px 18px 10px;
+
+            }
+
+            .hero-label {
+
+                font-size: 11px;
+
+                margin-bottom: 17px;
+
             }
 
             .hero h1 {
-                font-size: 38px;
+
+                font-size: 42px;
+
+                letter-spacing: -1.5px;
+
             }
 
-            .hero h2 {
-                font-size: 19px;
+            .hero-subtitle {
+
+                font-size: 17px;
+
             }
 
-            .hero p {
+            .hero-description {
+
                 font-size: 16px;
+
+                line-height: 1.75;
+
             }
 
-            .hero-divider {
-                display: none;
+            .focus-pills {
+
+                margin-top: 15px;
+
+                gap: 7px;
+
             }
 
-            .about-grid {
-                grid-template-columns: 1fr;
+            .focus-pills span {
+
+                font-size: 11px;
+
+                padding:
+                    6px 10px;
+
             }
 
-            .focus-grid {
-                grid-template-columns: 1fr;
+            .hero-buttons {
+
+                margin-top: 18px;
+
             }
 
-            .skills-grid {
-                grid-template-columns: 1fr;
+            .hero-chips {
+
+                margin-top: 4px;
+
+                gap: 6px;
+
             }
 
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
+            .chip {
 
-            .featured-project {
-                grid-column: span 1;
-            }
+                font-size: 10px;
 
-            .featured-badge {
-                position: static;
-                display: inline-block;
-                margin-bottom: 15px;
-                width: fit-content;
-            }
+                padding:
+                    4px 8px;
 
-            .project-footer {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .project-link {
-                width: 100%;
-                text-align: center;
-            }
-
-            .education-wrapper::before {
-                left: 17px;
-            }
-
-            .education-item {
-                padding-left: 50px;
-            }
-
-            .education-dot {
-                left: 4px;
-            }
-
-            .education-box {
-                padding: 20px;
-            }
-
-            .cert-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-                max-width: 450px;
-            }
-
-            .footer-main {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .footer-brand {
-                max-width: 100%;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .hero-buttons .btn {
-                width: 100%;
-                max-width: 260px;
             }
 
             section {
-                padding: 60px 0;
+
+                padding:
+                    60px 0;
+
+            }
+
+            .container {
+
+                padding:
+                    0 18px;
+
             }
 
             .section-title {
+
+                margin-bottom: 32px;
+
+            }
+
+            .section-title h2 {
+
                 font-size: 28px;
+
+            }
+
+            .about-grid,
+            .projects-grid,
+            .skills-grid,
+            .cert-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+            .focus-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+            .project-card {
+
+                padding: 21px;
+
+            }
+
+            .learning-box {
+
+                padding: 25px 18px;
+
+            }
+
+            .contact-box h2 {
+
+                font-size: 28px;
+
+            }
+
+            .veyra-button {
+
+                right: 17px;
+
+                bottom: 17px;
+
+                width: 54px;
+                height: 54px;
+
+            }
+
+            .veyra-chat {
+
+                right: 10px;
+
+                bottom: 82px;
+
+                width:
+                    calc(100% - 20px);
+
+                height: 480px;
+
             }
 
         }
@@ -1166,8 +2110,17 @@
 
 <body>
 
+    <!-- SCROLL PROGRESS -->
 
-    <!-- ================= NAVBAR ================= -->
+    <div
+        class="scroll-progress"
+        id="scrollProgress">
+    </div>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
 
     <nav>
 
@@ -1250,10 +2203,22 @@
             </div>
 
 
-            <div
-                class="menu-btn"
-                id="menuBtn">
-                ☰
+            <div class="nav-actions">
+
+                <button
+                    class="theme-btn"
+                    id="themeBtn"
+                    aria-label="Switch to light theme"
+                    title="Switch theme">
+                    ☀️
+                </button>
+
+                <div
+                    class="menu-btn"
+                    id="menuBtn">
+                    ☰
+                </div>
+
             </div>
 
 
@@ -1262,27 +2227,39 @@
                 id="navMenu">
 
                 <li>
-                    <a href="#home">Home</a>
+                    <a href="#home">
+                        Home
+                    </a>
                 </li>
 
                 <li>
-                    <a href="#about">About</a>
+                    <a href="#about">
+                        About
+                    </a>
                 </li>
 
                 <li>
-                    <a href="#projects">Projects</a>
+                    <a href="#projects">
+                        Projects
+                    </a>
                 </li>
 
                 <li>
-                    <a href="#skills">Skills</a>
+                    <a href="#skills">
+                        Skills
+                    </a>
                 </li>
 
                 <li>
-                    <a href="#education">Education</a>
+                    <a href="#education">
+                        Education
+                    </a>
                 </li>
 
                 <li>
-                    <a href="#contact">Contact</a>
+                    <a href="#contact">
+                        Contact
+                    </a>
                 </li>
 
             </ul>
@@ -1292,7 +2269,9 @@
     </nav>
 
 
-    <!-- ================= HERO ================= -->
+    <!-- =========================
+         HERO
+    ========================= -->
 
     <section
         class="hero"
@@ -1300,12 +2279,8 @@
 
         <div class="hero-content">
 
-            <div class="hero-badge">
+            <div class="hero-label">
                 ✨ MCA Student • Project Learner
-            </div>
-
-            <div class="hero-welcome">
-                👋 Welcome to my portfolio
             </div>
 
             <h1>
@@ -1315,25 +2290,39 @@
                 </span>
             </h1>
 
-            <h2>
-                Aspiring IT Professional
-                <span class="hero-divider">|</span>
-                Project Learner
-            </h2>
+            <div class="hero-subtitle">
+                Aspiring IT Professional | Project Learner
+            </div>
 
-            <p>
-                I learn technology by building academic and personal
-                projects. My interests include programming, web
-                development, AI, machine learning, and computer vision.
+            <p class="hero-description">
+
+                I learn technology by building academic and
+                personal projects. My interests include
+                programming, web development, artificial
+                intelligence, machine learning, and computer
+                vision. I enjoy exploring new technologies,
+                understanding how they work, and improving
+                my skills through hands-on practice.
+
             </p>
 
-            <div class="hero-focus">
 
-                <span>AI</span>
-                <span>Web Development</span>
-                <span>Computer Vision</span>
+            <div class="focus-pills">
+
+                <span>
+                    AI
+                </span>
+
+                <span>
+                    Web Development
+                </span>
+
+                <span>
+                    Computer Vision
+                </span>
 
             </div>
+
 
             <div class="hero-buttons">
 
@@ -1352,116 +2341,125 @@
 
                 <a
                     href="https://github.com/bhagya2026"
-                    class="btn btn-outline"
+                    class="btn btn-github"
                     target="_blank">
                     GitHub
                 </a>
 
             </div>
 
-            <div class="hero-chips">
-
-                <div class="chip">
-                    8 GitHub Projects
-                </div>
-
-                <div class="chip">
-                    MCA Student
-                </div>
-
-                <div class="chip">
-                    Learning & Building
-                </div>
-
-            </div>
-
         </div>
 
     </section>
 
 
-    <!-- ================= ABOUT ================= -->
+    <!-- =========================
+         ABOUT
+    ========================= -->
 
     <section id="about">
 
         <div class="container">
 
-            <h2 class="section-title">
-                About <span>Me</span>
-            </h2>
+            <div class="section-title">
 
-            <div class="about-intro">
+                <h2>
+                    About Me
+                </h2>
 
                 <p>
-                    I am an MCA student with a background in
-                    <strong>Computer Science and Mathematics</strong>.
-                    I enjoy learning technology through hands-on
-                    projects and exploring how different technologies
-                    can be used to solve practical problems.
+                    A little about my education,
+                    interests, and learning approach.
                 </p>
 
             </div>
 
+
+            <p class="about-intro">
+
+                I am an MCA student with a background in
+                Computer Science and Mathematics. I enjoy
+                learning technology through hands-on projects
+                and exploring how different technologies can
+                be used to solve practical problems.
+
+            </p>
+
+
             <div class="about-grid">
 
-                <div class="about-card">
+                <div class="card reveal-card">
 
-                    <div class="about-icon">🎓</div>
+                    <div class="card-icon">
+                        🎓
+                    </div>
 
-                    <h3>Education</h3>
+                    <h3>
+                        MCA Student
+                    </h3>
 
                     <p>
-                        Currently pursuing
-                        <strong>MCA</strong>.
+                        Currently pursuing MCA and developing
+                        practical knowledge through academic
+                        and personal projects.
                     </p>
-
-                    <ul>
-                        <li>B.Sc. Computer Science</li>
-                        <li>Mathematics background</li>
-                        <li>Academic project experience</li>
-                    </ul>
 
                 </div>
 
 
-                <div class="about-card">
+                <div class="card reveal-card">
 
-                    <div class="about-icon">💡</div>
+                    <div class="card-icon">
+                        💻
+                    </div>
 
-                    <h3>Interests</h3>
+                    <h3>
+                        Project Learner
+                    </h3>
 
                     <p>
-                        Areas I am exploring through learning
-                        and projects.
+                        Learning programming and technology
+                        by creating projects and experimenting
+                        with different tools.
                     </p>
-
-                    <ul>
-                        <li>Artificial Intelligence</li>
-                        <li>Web Development</li>
-                        <li>Computer Vision</li>
-                        <li>Machine Learning</li>
-                    </ul>
 
                 </div>
 
 
-                <div class="about-card">
+                <div class="card reveal-card">
 
-                    <div class="about-icon">🚀</div>
+                    <div class="card-icon">
+                        🤖
+                    </div>
 
-                    <h3>My Approach</h3>
+                    <h3>
+                        AI & Computer Vision
+                    </h3>
 
                     <p>
-                        I believe in learning by building
-                        and improving step by step.
+                        Exploring artificial intelligence,
+                        machine learning, image processing,
+                        and computer vision.
                     </p>
 
-                    <ul>
-                        <li>Hands-on project learning</li>
-                        <li>Experimenting with technologies</li>
-                        <li>Improving programming skills</li>
-                        <li>Learning from challenges</li>
-                    </ul>
+                </div>
+
+
+                <div class="card reveal-card">
+
+                    <div class="card-icon">
+                        🌱
+                    </div>
+
+                    <h3>
+                        Continuous Learner
+                    </h3>
+
+                    <p>
+                        Improving step by step through
+                        practice, projects, workshops,
+                        and new technical concepts.
+                    </p>
 
                 </div>
 
@@ -1472,87 +2470,91 @@
     </section>
 
 
-    <!-- ================= CURRENT FOCUS ================= -->
+    <!-- =========================
+         CURRENT FOCUS
+    ========================= -->
 
-    <section>
+    <section id="focus">
 
         <div class="container">
 
-            <h2 class="section-title">
-                Current <span>Focus</span>
-            </h2>
+            <div class="section-title">
+
+                <h2>
+                    Current Focus
+                </h2>
+
+                <p>
+                    Technologies and areas I am currently
+                    exploring and improving.
+                </p>
+
+            </div>
+
 
             <div class="focus-grid">
 
-                <div class="focus-card">
+                <div class="focus-card reveal-card">
 
-                    <div class="focus-icon">🤖</div>
+                    <div class="icon">
+                        🤖
+                    </div>
 
-                    <h3>AI & Machine Learning</h3>
-
-                    <p>
-                        Exploring artificial intelligence and machine
-                        learning concepts through academic projects
-                        and practical experiments.
-                    </p>
+                    <h3>
+                        AI & Machine Learning
+                    </h3>
 
                 </div>
 
 
-                <div class="focus-card">
+                <div class="focus-card reveal-card">
 
-                    <div class="focus-icon">🌐</div>
+                    <div class="icon">
+                        🌐
+                    </div>
 
-                    <h3>Web Development</h3>
-
-                    <p>
-                        Learning front-end and back-end technologies
-                        while developing practical web-based projects.
-                    </p>
-
-                </div>
-
-
-                <div class="focus-card">
-
-                    <div class="focus-icon">👁️</div>
-
-                    <h3>Computer Vision</h3>
-
-                    <p>
-                        Exploring image processing, object detection,
-                        segmentation, and computer vision techniques.
-                    </p>
+                    <h3>
+                        Web Development
+                    </h3>
 
                 </div>
 
 
-                <div class="focus-card">
+                <div class="focus-card reveal-card">
 
-                    <div class="focus-icon">☕</div>
+                    <div class="icon">
+                        👁️
+                    </div>
 
-                    <h3>Java & Programming</h3>
-
-                    <p>
-                        Building programming fundamentals and
-                        understanding object-oriented programming
-                        through Java projects.
-                    </p>
+                    <h3>
+                        Computer Vision
+                    </h3>
 
                 </div>
 
 
-                <div class="focus-card">
+                <div class="focus-card reveal-card">
 
-                    <div class="focus-icon">🐍</div>
+                    <div class="icon">
+                        ☕
+                    </div>
 
-                    <h3>Python & AI</h3>
+                    <h3>
+                        Java & Programming
+                    </h3>
 
-                    <p>
-                        Practicing Python programming and exploring
-                        its use in machine learning, image processing,
-                        and AI projects.
-                    </p>
+                </div>
+
+
+                <div class="focus-card reveal-card">
+
+                    <div class="icon">
+                        🐍
+                    </div>
+
+                    <h3>
+                        Python & AI
+                    </h3>
 
                 </div>
 
@@ -1563,180 +2565,82 @@
     </section>
 
 
-    <!-- ================= SKILLS ================= -->
-
-    <section id="skills">
-
-        <div class="container">
-
-            <h2 class="section-title">
-                Skills & <span>Technologies</span>
-            </h2>
-
-            <div class="skills-grid">
-
-                <div class="skill-card">
-
-                    <div class="skill-heading">
-
-                        <div class="skill-icon">💻</div>
-
-                        <h3>Programming</h3>
-
-                    </div>
-
-                    <div class="skill-tags">
-
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">JavaScript</span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-heading">
-
-                        <div class="skill-icon">🌐</div>
-
-                        <h3>Web Development</h3>
-
-                    </div>
-
-                    <div class="skill-tags">
-
-                        <span class="skill-tag">HTML</span>
-                        <span class="skill-tag">CSS</span>
-                        <span class="skill-tag">Bootstrap</span>
-                        <span class="skill-tag">PHP</span>
-                        <span class="skill-tag">Django</span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-heading">
-
-                        <div class="skill-icon">🤖</div>
-
-                        <h3>AI & Computer Vision</h3>
-
-                    </div>
-
-                    <div class="skill-tags">
-
-                        <span class="skill-tag">Machine Learning</span>
-                        <span class="skill-tag">OpenCV</span>
-                        <span class="skill-tag">Image Processing</span>
-                        <span class="skill-tag">AI Concepts</span>
-
-                    </div>
-
-                </div>
-
-
-                <div class="skill-card">
-
-                    <div class="skill-heading">
-
-                        <div class="skill-icon">🛠️</div>
-
-                        <h3>Database & Tools</h3>
-
-                    </div>
-
-                    <div class="skill-tags">
-
-                        <span class="skill-tag">MySQL</span>
-                        <span class="skill-tag">SQLite</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= PROJECTS ================= -->
+    <!-- =========================
+         PROJECTS
+    ========================= -->
 
     <section id="projects">
 
         <div class="container">
 
-            <h2 class="section-title">
-                My <span>Projects</span>
-            </h2>
+            <div class="section-title">
+
+                <h2>
+                    My Projects
+                </h2>
+
+                <p>
+                    Academic and personal projects that
+                    represent my learning journey.
+                </p>
+
+            </div>
+
 
             <div class="projects-grid">
 
-                <div class="project-card featured-project">
 
-                    <div class="featured-badge">
-                        ⭐ Featured Project
+                <!-- PROJECT 1 -->
+
+                <div class="project-card featured reveal-card">
+
+                    <span class="featured-label">
+                        ⭐ FEATURED PROJECT
+                    </span>
+
+                    <h3 class="project-title">
+                        🤖 AITS AI Assistant
+                    </h3>
+
+                    <div class="project-type">
+                        AI & Web Development
                     </div>
 
-                    <div class="project-top">
+                    <p class="project-description">
 
-                        <div class="project-icon">🤖</div>
+                        An AI-powered college website chatbot
+                        developed for Aadhya Institute of
+                        Technology and Sciences (AITS). It
+                        combines a college knowledge base,
+                        AI integration, database-driven
+                        retrieval, validation, security
+                        measures, and fallback responses.
 
-                        <div>
-
-                            <div class="project-category">
-                                AI & Web Development
-                            </div>
-
-                            <h3>
-                                AITS AI Assistant
-                            </h3>
-
-                        </div>
-
-                    </div>
-
-                    <p>
-                        An AI-powered college website chatbot developed
-                        for Aadhya Institute of Technology and Sciences
-                        (AITS). It combines a college knowledge base,
-                        AI integration, database-driven retrieval,
-                        validation, security measures, and fallback
-                        responses.
                     </p>
 
-                    <div class="project-tech">
+                    <div class="tech-list">
 
-                        <span>Python</span>
-                        <span>Django</span>
-                        <span>SQLite</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>OpenAI API</span>
+                        <span class="tech">Python</span>
+                        <span class="tech">Django</span>
+                        <span class="tech">SQLite</span>
+                        <span class="tech">HTML</span>
+                        <span class="tech">CSS</span>
+                        <span class="tech">JavaScript</span>
+                        <span class="tech">OpenAI API</span>
 
                     </div>
 
                     <div class="project-footer">
 
-                        <div class="project-type">
+                        <span class="project-label">
                             Academic / Personal Project
-                        </div>
+                        </span>
 
                         <a
+                            class="project-link"
                             href="https://github.com/bhagya2026/AITS-AI-Assistant"
-                            class="project-link"
                             target="_blank">
-                            View on GitHub →
+                            GitHub →
                         </a>
 
                     </div>
@@ -1744,52 +2648,46 @@
                 </div>
 
 
-                <div class="project-card">
+                <!-- PROJECT 2 -->
 
-                    <div class="project-top">
+                <div class="project-card reveal-card">
 
-                        <div class="project-icon">🪙</div>
+                    <h3 class="project-title">
+                        🪙 Coin Detection and Counting
+                    </h3>
 
-                        <div>
-
-                            <div class="project-category">
-                                Digital Image Processing
-                            </div>
-
-                            <h3>
-                                Coin Detection and Counting
-                            </h3>
-
-                        </div>
-
+                    <div class="project-type">
+                        Digital Image Processing
                     </div>
 
-                    <p>
-                        A computer vision project that detects and counts
-                        coins in images using image processing techniques
-                        such as circle detection, segmentation, morphology,
-                        and object separation.
+                    <p class="project-description">
+
+                        A computer vision project that detects
+                        and counts coins from images using
+                        traditional digital image processing
+                        techniques.
+
                     </p>
 
-                    <div class="project-tech">
+                    <div class="tech-list">
 
-                        <span>Python</span>
-                        <span>OpenCV</span>
-                        <span>Hough Circles</span>
-                        <span>Watershed</span>
-                        <span>Otsu</span>
+                        <span class="tech">Python</span>
+                        <span class="tech">OpenCV</span>
+                        <span class="tech">Hough Circles</span>
+                        <span class="tech">Watershed</span>
+                        <span class="tech">Otsu</span>
 
                     </div>
 
                     <div class="project-footer">
 
-                        <div class="project-type">
+                        <span class="project-label">
                             Academic Project
-                        </div>
+                        </span>
 
                         <a
+                            class="project-link"
                             href="https://github.com/bhagya2026/Coin_Detection_Project"
-                            class="project-link"
                             target="_blank">
                             GitHub →
                         </a>
@@ -1799,52 +2697,46 @@
                 </div>
 
 
-                <div class="project-card">
+                <!-- PROJECT 3 -->
 
-                    <div class="project-top">
+                <div class="project-card reveal-card">
 
-                        <div class="project-icon">✍️</div>
+                    <h3 class="project-title">
+                        ✍️ Handwritten Medical Prescription Recognition
+                    </h3>
 
-                        <div>
-
-                            <div class="project-category">
-                                Machine Learning
-                            </div>
-
-                            <h3>
-                                Handwritten Medical Prescription Recognition
-                            </h3>
-
-                        </div>
-
+                    <div class="project-type">
+                        Machine Learning
                     </div>
 
-                    <p>
-                        A machine learning project exploring handwritten
-                        medical prescription image classification using
-                        preprocessing, HOG features, and Support Vector
-                        Machine techniques.
+                    <p class="project-description">
+
+                        A machine learning project exploring
+                        handwritten medical prescription image
+                        classification using image preprocessing,
+                        HOG features, and SVM.
+
                     </p>
 
-                    <div class="project-tech">
+                    <div class="tech-list">
 
-                        <span>Python</span>
-                        <span>OpenCV</span>
-                        <span>HOG</span>
-                        <span>SVM</span>
-                        <span>Machine Learning</span>
+                        <span class="tech">Python</span>
+                        <span class="tech">OpenCV</span>
+                        <span class="tech">HOG</span>
+                        <span class="tech">SVM</span>
+                        <span class="tech">Machine Learning</span>
 
                     </div>
 
                     <div class="project-footer">
 
-                        <div class="project-type">
+                        <span class="project-label">
                             Academic Project
-                        </div>
+                        </span>
 
                         <a
+                            class="project-link"
                             href="https://github.com/bhagya2026/Handwritten-Medical-Prescription-ML"
-                            class="project-link"
                             target="_blank">
                             GitHub →
                         </a>
@@ -1854,51 +2746,46 @@
                 </div>
 
 
-                <div class="project-card">
+                <!-- PROJECT 4 -->
 
-                    <div class="project-top">
+                <div class="project-card reveal-card">
 
-                        <div class="project-icon">🩸</div>
+                    <h3 class="project-title">
+                        🩸 Blood Bank Management System
+                    </h3>
 
-                        <div>
-
-                            <div class="project-category">
-                                Web Development
-                            </div>
-
-                            <h3>
-                                Blood Bank Management System
-                            </h3>
-
-                        </div>
-
+                    <div class="project-type">
+                        Web Development
                     </div>
 
-                    <p>
-                        An academic web-based project for managing blood
-                        donors, patients, blood inventory, blood requests,
-                        and issue records.
+                    <p class="project-description">
+
+                        A web-based academic project for
+                        managing blood bank information and
+                        related records using a database-driven
+                        application.
+
                     </p>
 
-                    <div class="project-tech">
+                    <div class="tech-list">
 
-                        <span>PHP</span>
-                        <span>MySQL</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>Bootstrap</span>
+                        <span class="tech">PHP</span>
+                        <span class="tech">MySQL</span>
+                        <span class="tech">HTML</span>
+                        <span class="tech">CSS</span>
+                        <span class="tech">Bootstrap</span>
 
                     </div>
 
                     <div class="project-footer">
 
-                        <div class="project-type">
+                        <span class="project-label">
                             Academic Project
-                        </div>
+                        </span>
 
                         <a
+                            class="project-link"
                             href="https://github.com/bhagya2026/Blood-bank-management-system"
-                            class="project-link"
                             target="_blank">
                             GitHub →
                         </a>
@@ -1908,48 +2795,42 @@
                 </div>
 
 
-                <div class="project-card">
+                <!-- PROJECT 5 -->
 
-                    <div class="project-top">
+                <div class="project-card reveal-card">
 
-                        <div class="project-icon">💳</div>
+                    <h3 class="project-title">
+                        💳 ATM Simulator
+                    </h3>
 
-                        <div>
-
-                            <div class="project-category">
-                                Java & OOP
-                            </div>
-
-                            <h3>
-                                ATM Simulator
-                            </h3>
-
-                        </div>
-
+                    <div class="project-type">
+                        Java & OOP
                     </div>
 
-                    <p>
-                        A basic Java-based ATM simulation project created
-                        to practice object-oriented programming concepts
-                        and simple banking operations.
+                    <p class="project-description">
+
+                        A basic ATM simulation project created
+                        to practice Java programming and
+                        object-oriented programming concepts.
+
                     </p>
 
-                    <div class="project-tech">
+                    <div class="tech-list">
 
-                        <span>Java</span>
-                        <span>OOP</span>
+                        <span class="tech">Java</span>
+                        <span class="tech">OOP</span>
 
                     </div>
 
                     <div class="project-footer">
 
-                        <div class="project-type">
+                        <span class="project-label">
                             Java Project
-                        </div>
+                        </span>
 
                         <a
+                            class="project-link"
                             href="https://github.com/bhagya2026/atm-simulator-java"
-                            class="project-link"
                             target="_blank">
                             GitHub →
                         </a>
@@ -1959,49 +2840,43 @@
                 </div>
 
 
-                <div class="project-card">
+                <!-- PROJECT 6 -->
 
-                    <div class="project-top">
+                <div class="project-card reveal-card">
 
-                        <div class="project-icon">🏧</div>
+                    <h3 class="project-title">
+                        🏧 ATM Mechanism
+                    </h3>
 
-                        <div>
-
-                            <div class="project-category">
-                                Front-End Project
-                            </div>
-
-                            <h3>
-                                ATM Mechanism
-                            </h3>
-
-                        </div>
-
+                    <div class="project-type">
+                        Front-End Project
                     </div>
 
-                    <p>
-                        A web-based ATM interface created to practice
-                        front-end development and interactive user
-                        interface design.
+                    <p class="project-description">
+
+                        A front-end ATM interface created to
+                        practice HTML, CSS, and JavaScript
+                        interactions and interface design.
+
                     </p>
 
-                    <div class="project-tech">
+                    <div class="tech-list">
 
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
+                        <span class="tech">HTML</span>
+                        <span class="tech">CSS</span>
+                        <span class="tech">JavaScript</span>
 
                     </div>
 
                     <div class="project-footer">
 
-                        <div class="project-type">
+                        <span class="project-label">
                             Front-End Project
-                        </div>
+                        </span>
 
                         <a
+                            class="project-link"
                             href="https://github.com/bhagya2026/ATM-Mechanism"
-                            class="project-link"
                             target="_blank">
                             GitHub →
                         </a>
@@ -2011,48 +2886,42 @@
                 </div>
 
 
-                <div class="project-card">
+                <!-- PROJECT 7 -->
 
-                    <div class="project-top">
+                <div class="project-card reveal-card">
 
-                        <div class="project-icon">🧮</div>
+                    <h3 class="project-title">
+                        🧮 Neon Calculator
+                    </h3>
 
-                        <div>
-
-                            <div class="project-category">
-                                Front-End Project
-                            </div>
-
-                            <h3>
-                                Neon Calculator
-                            </h3>
-
-                        </div>
-
+                    <div class="project-type">
+                        Front-End Project
                     </div>
 
-                    <p>
-                        A visually styled calculator interface created
-                        using front-end web technologies with a neon
-                        inspired design.
+                    <p class="project-description">
+
+                        A simple calculator interface created
+                        to practice front-end design and
+                        interactive layout concepts.
+
                     </p>
 
-                    <div class="project-tech">
+                    <div class="tech-list">
 
-                        <span>HTML</span>
-                        <span>CSS</span>
+                        <span class="tech">HTML</span>
+                        <span class="tech">CSS</span>
 
                     </div>
 
                     <div class="project-footer">
 
-                        <div class="project-type">
+                        <span class="project-label">
                             Front-End Project
-                        </div>
+                        </span>
 
                         <a
+                            class="project-link"
                             href="https://github.com/bhagya2026/Neon-Calculator"
-                            class="project-link"
                             target="_blank">
                             GitHub →
                         </a>
@@ -2062,49 +2931,44 @@
                 </div>
 
 
-                <div class="project-card">
+                <!-- PROJECT 8 -->
 
-                    <div class="project-top">
+                <div class="project-card reveal-card">
 
-                        <div class="project-icon">📝</div>
+                    <h3 class="project-title">
+                        📝 Quiz App
+                    </h3>
 
-                        <div>
-
-                            <div class="project-category">
-                                Front-End Project
-                            </div>
-
-                            <h3>
-                                Quiz App
-                            </h3>
-
-                        </div>
-
+                    <div class="project-type">
+                        Front-End Project
                     </div>
 
-                    <p>
-                        An interactive quiz application created as a
-                        project to practice web interface development
-                        and user interaction.
+                    <p class="project-description">
+
+                        An interactive quiz application
+                        created to practice JavaScript logic,
+                        user interaction, and front-end
+                        development.
+
                     </p>
 
-                    <div class="project-tech">
+                    <div class="tech-list">
 
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
+                        <span class="tech">HTML</span>
+                        <span class="tech">CSS</span>
+                        <span class="tech">JavaScript</span>
 
                     </div>
 
                     <div class="project-footer">
 
-                        <div class="project-type">
+                        <span class="project-label">
                             Front-End Project
-                        </div>
+                        </span>
 
                         <a
-                            href="https://github.com/bhagya2026/quiz-app"
                             class="project-link"
+                            href="https://github.com/bhagya2026/quiz-app"
                             target="_blank">
                             GitHub →
                         </a>
@@ -2120,25 +2984,145 @@
     </section>
 
 
-    <!-- ================= CURRENTLY LEARNING ================= -->
+    <!-- =========================
+         SKILLS
+    ========================= -->
 
-    <section>
+    <section id="skills">
 
         <div class="container">
 
-            <h2 class="section-title">
-                Currently <span>Learning</span>
-            </h2>
+            <div class="section-title">
 
-            <div class="learning-grid">
+                <h2>
+                    Skills & Technologies
+                </h2>
 
-                <div class="learning-item">Java</div>
-                <div class="learning-item">Python</div>
-                <div class="learning-item">Django</div>
-                <div class="learning-item">AI</div>
-                <div class="learning-item">Computer Vision</div>
-                <div class="learning-item">Machine Learning</div>
-                <div class="learning-item">Git & GitHub</div>
+                <p>
+                    Technologies I have explored through
+                    coursework and projects.
+                </p>
+
+            </div>
+
+
+            <div class="skills-grid">
+
+
+                <div class="card skill-card reveal-card">
+
+                    <h3>
+                        Programming
+                    </h3>
+
+                    <div class="skill-items">
+
+                        <span class="skill-item">
+                            Python
+                        </span>
+
+                        <span class="skill-item">
+                            Java
+                        </span>
+
+                        <span class="skill-item">
+                            JavaScript
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card skill-card reveal-card">
+
+                    <h3>
+                        Web Development
+                    </h3>
+
+                    <div class="skill-items">
+
+                        <span class="skill-item">
+                            HTML
+                        </span>
+
+                        <span class="skill-item">
+                            CSS
+                        </span>
+
+                        <span class="skill-item">
+                            Bootstrap
+                        </span>
+
+                        <span class="skill-item">
+                            PHP
+                        </span>
+
+                        <span class="skill-item">
+                            Django
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card skill-card reveal-card">
+
+                    <h3>
+                        AI & Computer Vision
+                    </h3>
+
+                    <div class="skill-items">
+
+                        <span class="skill-item">
+                            Machine Learning
+                        </span>
+
+                        <span class="skill-item">
+                            OpenCV
+                        </span>
+
+                        <span class="skill-item">
+                            Image Processing
+                        </span>
+
+                        <span class="skill-item">
+                            AI Concepts
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card skill-card reveal-card">
+
+                    <h3>
+                        Database & Tools
+                    </h3>
+
+                    <div class="skill-items">
+
+                        <span class="skill-item">
+                            MySQL
+                        </span>
+
+                        <span class="skill-item">
+                            SQLite
+                        </span>
+
+                        <span class="skill-item">
+                            Git
+                        </span>
+
+                        <span class="skill-item">
+                            GitHub
+                        </span>
+
+                    </div>
+
+                </div>
 
             </div>
 
@@ -2147,76 +3131,138 @@
     </section>
 
 
-    <!-- ================= EDUCATION ================= -->
+    <!-- =========================
+         CURRENTLY LEARNING
+    ========================= -->
+
+    <section id="learning">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Currently Learning
+                </h2>
+
+                <p>
+                    Areas I am actively learning and
+                    improving.
+                </p>
+
+            </div>
+
+
+            <div class="learning-box">
+
+                <p>
+                    I am continuously building my
+                    programming fundamentals and exploring
+                    technologies through practical projects.
+                </p>
+
+
+                <div class="learning-pills">
+
+                    <span>Java</span>
+
+                    <span>Python</span>
+
+                    <span>Django</span>
+
+                    <span>AI</span>
+
+                    <span>Computer Vision</span>
+
+                    <span>Machine Learning</span>
+
+                    <span>Git & GitHub</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EDUCATION
+    ========================= -->
 
     <section id="education">
 
         <div class="container">
 
-            <h2 class="section-title">
-                My <span>Education</span>
-            </h2>
+            <div class="section-title">
 
-            <div class="education-wrapper">
+                <h2>
+                    Education
+                </h2>
 
-                <div class="education-item">
+                <p>
+                    My academic background.
+                </p>
 
-                    <div class="education-dot">
-                        🎓
+            </div>
+
+
+            <div class="timeline">
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-label">
+                        CURRENTLY PURSUING
                     </div>
 
-                    <div class="education-box">
+                    <h3>
+                        Master of Computer Applications (MCA)
+                    </h3>
 
-                        <div class="education-status">
-                            CURRENTLY PURSUING
-                        </div>
+                    <p>
+                        Postgraduate Degree
+                    </p>
 
-                        <h3>
-                            Master of Computer Applications (MCA)
-                        </h3>
+                    <p>
 
-                        <div class="education-degree">
-                            Postgraduate Degree
-                        </div>
+                        Currently pursuing MCA and building
+                        practical knowledge through academic,
+                        programming, web development, AI,
+                        and computer vision projects.
 
-                        <p class="education-description">
-                            Currently pursuing MCA and building practical
-                            knowledge through academic, programming,
-                            web development, AI, and computer vision projects.
-                        </p>
-
-                    </div>
+                    </p>
 
                 </div>
 
 
-                <div class="education-item">
+                <div class="timeline-item">
 
-                    <div class="education-dot">
-                        🎓
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-label">
+                        COMPLETED
                     </div>
 
-                    <div class="education-box">
+                    <h3>
+                        Bachelor of Science (B.Sc.)
+                    </h3>
 
-                        <div class="education-status">
-                            COMPLETED
-                        </div>
+                    <p>
+                        Computer Science & Mathematics
+                    </p>
 
-                        <h3>
-                            Bachelor of Science (B.Sc.)
-                        </h3>
+                    <p>
 
-                        <div class="education-degree">
-                            Computer Science & Mathematics
-                        </div>
+                        Undergraduate background in Computer
+                        Science and Mathematics, providing a
+                        foundation for programming, problem
+                        solving, and technical learning.
 
-                        <p class="education-description">
-                            Undergraduate background in Computer Science
-                            and Mathematics, providing a foundation for
-                            programming, problem solving, and technical learning.
-                        </p>
-
-                    </div>
+                    </p>
 
                 </div>
 
@@ -2227,20 +3273,32 @@
     </section>
 
 
-    <!-- ================= CERTIFICATIONS ================= -->
+    <!-- =========================
+         CERTIFICATIONS
+    ========================= -->
 
-    <section>
+    <section id="certifications">
 
         <div class="container">
 
-            <h2 class="section-title">
-                Certifications &
-                <span>Workshops</span>
-            </h2>
+            <div class="section-title">
+
+                <h2>
+                    Certifications & Workshops
+                </h2>
+
+                <p>
+                    Practical learning activities and
+                    workshops.
+                </p>
+
+            </div>
+
 
             <div class="cert-grid">
 
-                <div class="cert-card">
+
+                <div class="card cert-card reveal-card">
 
                     <div class="cert-icon">
                         🐍
@@ -2251,9 +3309,12 @@
                     </h3>
 
                     <p>
-                        Completed a Python Rock Paper Scissors project
-                        as part of practical programming learning at
-                        Besant Technologies.
+
+                        Completed a Python Rock Paper
+                        Scissors project as part of
+                        practical programming learning
+                        at Besant Technologies.
+
                     </p>
 
                     <span class="cert-label">
@@ -2263,7 +3324,7 @@
                 </div>
 
 
-                <div class="cert-card">
+                <div class="card cert-card reveal-card">
 
                     <div class="cert-icon">
                         🔐
@@ -2274,9 +3335,12 @@
                     </h3>
 
                     <p>
-                        Participated in a 5-day ethical hacking workshop
-                        and explored basic cybersecurity concepts and
-                        security practices.
+
+                        Participated in a 5-day ethical
+                        hacking workshop and explored
+                        basic cybersecurity concepts
+                        and security practices.
+
                     </p>
 
                     <span class="cert-label">
@@ -2286,7 +3350,7 @@
                 </div>
 
 
-                <div class="cert-card">
+                <div class="card cert-card reveal-card">
 
                     <div class="cert-icon">
                         🏆
@@ -2297,9 +3361,12 @@
                     </h3>
 
                     <p>
-                        Participated in academic workshops and project-based
-                        learning activities to strengthen practical technical
+
+                        Participated in academic workshops
+                        and project-based learning activities
+                        to strengthen practical technical
                         knowledge.
+
                     </p>
 
                     <span class="cert-label">
@@ -2315,102 +3382,64 @@
     </section>
 
 
-    <!-- ================= CONTACT ================= -->
+    <!-- =========================
+         CONTACT
+    ========================= -->
 
     <section id="contact">
 
         <div class="container">
 
-            <h2 class="section-title">
-                Get In <span>Touch</span>
-            </h2>
+            <div class="contact-box">
 
-            <div class="contact-intro">
-
-                <h3>
+                <h2>
                     Let's Connect
-                </h3>
+                </h2>
 
                 <p>
-                    I am always interested in learning, exploring
-                    new technologies, and connecting with people
-                    who share an interest in technology and projects.
+
+                    I am always interested in learning,
+                    exploring new technologies, and
+                    connecting with people who share
+                    an interest in technology and projects.
+
                 </p>
 
-            </div>
 
+                <div class="contact-links">
 
-            <div class="contact-grid">
+                    <a
+                        class="contact-link"
+                        href="mailto:bhagyaharsha2026@gmail.com">
 
-                <a
-                    href="mailto:bhagyaharsha2026@gmail.com"
-                    class="contact-card">
-
-                    <div class="contact-icon">
                         📧
-                    </div>
-
-                    <h3>
-                        Email
-                    </h3>
-
-                    <p>
                         bhagyaharsha2026@gmail.com
-                    </p>
 
-                    <div class="contact-action">
-                        Send an Email →
-                    </div>
-
-                </a>
+                    </a>
 
 
-                <a
-                    href="https://www.linkedin.com/in/bhagyashree-b/"
-                    class="contact-card"
-                    target="_blank">
+                    <a
+                        class="contact-link"
+                        href="https://www.linkedin.com/in/bhagyaashree-b/"
+                        target="_blank">
 
-                    <div class="contact-icon">
                         💼
-                    </div>
-
-                    <h3>
                         LinkedIn
-                    </h3>
 
-                    <p>
-                        Connect with me professionally
-                    </p>
-
-                    <div class="contact-action">
-                        View LinkedIn →
-                    </div>
-
-                </a>
+                    </a>
 
 
-                <a
-                    href="https://github.com/bhagya2026"
-                    class="contact-card"
-                    target="_blank">
+                    <a
+                        class="contact-link"
+                        href="https://github.com/bhagya2026"
+                        target="_blank">
 
-                    <div class="contact-icon">
                         💻
-                    </div>
-
-                    <h3>
                         GitHub
-                    </h3>
 
-                    <p>
-                        Explore my projects and code
-                    </p>
+                    </a>
 
-                    <div class="contact-action">
-                        View GitHub →
-                    </div>
-
-                </a>
+                </div>
 
             </div>
 
@@ -2419,229 +3448,229 @@
     </section>
 
 
-    <!-- ================= FOOTER ================= -->
+    <!-- =========================
+         FOOTER
+    ========================= -->
 
     <footer>
 
-        <div class="footer-container">
+        <div class="footer-brand">
+            Bhagyashree B
+        </div>
 
-            <div class="footer-main">
+        <div class="footer-subtitle">
+            MCA Student | Aspiring IT Professional | Project Learner
+        </div>
+
+        <div class="footer-subtitle">
+            Learning, building, and improving step by step.
+        </div>
 
 
-                <!-- BRAND -->
+        <div class="footer-links">
 
-                <div class="footer-brand">
+            <a href="#home">
+                Home
+            </a>
 
-                    <div class="footer-logo">
+            <a href="#about">
+                About
+            </a>
 
-                        <svg
-                            class="bb-logo"
-                            viewBox="0 0 150 55"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-label="BB logo">
+            <a href="#projects">
+                Projects
+            </a>
 
-                            <path
-                                d="M18 39 C45 58, 112 48, 132 16"
-                                fill="none"
-                                stroke="#38bdf8"
-                                stroke-width="3"
-                                stroke-linecap="round"
-                            />
+            <a href="#skills">
+                Skills
+            </a>
 
-                            <text
-                                x="28"
-                                y="40"
-                                font-family="Arial, sans-serif"
-                                font-size="38"
-                                font-weight="800"
-                                fill="white">
-                                B
-                            </text>
+            <a href="#education">
+                Education
+            </a>
 
-                            <text
-                                x="62"
-                                y="40"
-                                font-family="Arial, sans-serif"
-                                font-size="38"
-                                font-weight="800"
-                                fill="#38bdf8">
-                                B
-                            </text>
+            <a href="#contact">
+                Contact
+            </a>
 
-                            <path
-                                d="M119 7 L121 13 L127 15 L121 17 L119 23 L117 17 L111 15 L117 13 Z"
-                                fill="#38bdf8"
-                            />
+        </div>
 
-                            <rect
-                                x="16"
-                                y="8"
-                                width="5"
-                                height="5"
-                                fill="#38bdf8"
-                            />
 
-                            <rect
-                                x="23"
-                                y="4"
-                                width="7"
-                                height="7"
-                                fill="#38bdf8"
-                            />
+        <div class="copyright">
 
-                            <rect
-                                x="27"
-                                y="13"
-                                width="5"
-                                height="5"
-                                fill="#38bdf8"
-                            />
+            © 2026 Bhagyashree B.
+            All rights reserved.
 
-                            <circle
-                                cx="130"
-                                cy="39"
-                                r="4"
-                                fill="#38bdf8"
-                            />
+        </div>
 
-                        </svg>
 
-                    </div>
+        <a
+            href="#home"
+            class="back-top">
 
+            ↑ Back to Top
+
+        </a>
+
+    </footer>
+
+
+    <!-- =========================
+         VEYRA BUTTON
+    ========================= -->
+
+    <button
+        class="veyra-button"
+        id="veyraButton"
+        aria-label="Open Veyra chatbot">
+
+        🤖
+
+        <span class="veyra-pulse"></span>
+
+    </button>
+
+
+    <!-- =========================
+         VEYRA CHAT
+    ========================= -->
+
+    <div
+        class="veyra-chat"
+        id="veyraChat">
+
+
+        <div class="veyra-header">
+
+            <div class="veyra-header-left">
+
+                <div class="veyra-avatar">
+                    ✦
+                </div>
+
+                <div>
 
                     <h3>
-                        Bhagyashree B
+                        Veyra
                     </h3>
 
-                    <p>
-                        MCA Student | Aspiring IT Professional |
-                        Project Learner
-                    </p>
-
-                    <p>
-                        Learning, building, and improving
-                        step by step.
-                    </p>
-
-                </div>
-
-
-                <!-- QUICK LINKS -->
-
-                <div class="footer-column">
-
-                    <h4>
-                        Quick Links
-                    </h4>
-
-                    <ul class="footer-links">
-
-                        <li>
-                            <a href="#home">
-                                Home
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#about">
-                                About
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#projects">
-                                Projects
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#skills">
-                                Skills
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#education">
-                                Education
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#contact">
-                                Contact
-                            </a>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- CONNECT -->
-
-                <div class="footer-column">
-
-                    <h4>
-                        Connect With Me
-                    </h4>
-
-                    <div class="footer-socials">
-
-                        <a
-                            href="mailto:bhagyaharsha2026@gmail.com"
-                            class="footer-social"
-                            title="Email">
-                            📧
-                        </a>
-
-                        <a
-                            href="https://www.linkedin.com/in/bhagyashree-b/"
-                            class="footer-social"
-                            target="_blank"
-                            title="LinkedIn">
-                            💼
-                        </a>
-
-                        <a
-                            href="https://github.com/bhagya2026"
-                            class="footer-social"
-                            target="_blank"
-                            title="GitHub">
-                            💻
-                        </a>
-
+                    <div class="veyra-status">
+                        ● Portfolio Assistant
                     </div>
 
                 </div>
-
 
             </div>
 
 
-            <!-- FOOTER BOTTOM -->
+            <button
+                class="veyra-close"
+                id="veyraClose"
+                aria-label="Close Veyra">
 
-            <div class="footer-bottom">
+                ×
 
-                <p>
-                    © 2026 Bhagyashree B. All rights reserved.
-                </p>
+            </button>
 
-                <a
-                    href="#home"
-                    class="back-top">
-                    Back to Top ↑
-                </a>
+        </div>
+
+
+        <div
+            class="veyra-messages"
+            id="veyraMessages">
+
+
+            <div class="veyra-message veyra-bot">
+
+                Hi! 👋 I'm
+                <strong>Veyra</strong>,
+                Bhagyashree's portfolio assistant.
+                I can tell you about her education,
+                skills, projects, and how to contact her.
+
+            </div>
+
+
+            <div class="veyra-message veyra-bot">
+
+                What would you like to know?
 
             </div>
 
         </div>
 
-    </footer>
+
+        <div class="veyra-quick">
+
+            <button
+                data-question="Tell me about Bhagyashree">
+                About
+            </button>
+
+            <button
+                data-question="What are her skills?">
+                Skills
+            </button>
+
+            <button
+                data-question="Tell me about her projects">
+                Projects
+            </button>
+
+            <button
+                data-question="What is her education?">
+                Education
+            </button>
+
+            <button
+                data-question="Can I see her resume?">
+                Resume
+            </button>
+
+        </div>
 
 
-    <!-- ================= JAVASCRIPT ================= -->
+        <div class="veyra-input-area">
+
+            <input
+                type="text"
+                id="veyraInput"
+                class="veyra-input"
+                placeholder="Ask Veyra..."
+                autocomplete="off">
+
+            <button
+                class="veyra-send"
+                id="veyraSend"
+                aria-label="Send message">
+
+                ➤
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         GSAP
+    ========================= -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js">
+    </script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js">
+    </script>
+
 
     <script>
+
+        /* =========================
+           MOBILE MENU
+        ========================= */
 
         const menuBtn =
             document.getElementById("menuBtn");
@@ -2649,38 +3678,957 @@
         const navMenu =
             document.getElementById("navMenu");
 
-
         menuBtn.addEventListener(
             "click",
             function () {
 
-                navMenu.classList.toggle("active");
+                navMenu.classList.toggle("open");
 
             }
         );
 
 
-        const navLinks =
-            document.querySelectorAll("#navMenu a");
-
-
-        navLinks.forEach(
-            function (link) {
+        document
+            .querySelectorAll(".nav-menu a")
+            .forEach(function(link) {
 
                 link.addEventListener(
                     "click",
-                    function () {
+                    function() {
 
-                        navMenu.classList.remove("active");
+                        navMenu.classList.remove("open");
 
                     }
+                );
+
+            });
+
+
+        /* =========================
+           THEME
+        ========================= */
+
+        const themeBtn =
+            document.getElementById("themeBtn");
+
+
+        function updateThemeIcon() {
+
+            if (
+                document.body.classList.contains(
+                    "light-theme"
+                )
+            ) {
+
+                themeBtn.textContent = "🌙";
+
+                themeBtn.setAttribute(
+                    "aria-label",
+                    "Switch to dark theme"
+                );
+
+                themeBtn.setAttribute(
+                    "title",
+                    "Switch to dark theme"
+                );
+
+            } else {
+
+                themeBtn.textContent = "☀️";
+
+                themeBtn.setAttribute(
+                    "aria-label",
+                    "Switch to light theme"
+                );
+
+                themeBtn.setAttribute(
+                    "title",
+                    "Switch to light theme"
+                );
+
+            }
+
+        }
+
+
+        const savedTheme =
+            localStorage.getItem(
+                "portfolioTheme"
+            );
+
+
+        if (
+            savedTheme === "light"
+        ) {
+
+            document.body.classList.add(
+                "light-theme"
+            );
+
+        }
+
+
+        updateThemeIcon();
+
+
+        themeBtn.addEventListener(
+            "click",
+            function() {
+
+                document.body.classList.toggle(
+                    "light-theme"
+                );
+
+
+                localStorage.setItem(
+
+                    "portfolioTheme",
+
+                    document.body.classList.contains(
+                        "light-theme"
+                    )
+                        ? "light"
+                        : "dark"
+
+                );
+
+
+                updateThemeIcon();
+
+            }
+        );
+
+
+        /* =========================
+           SCROLL PROGRESS
+        ========================= */
+
+        const scrollProgress =
+            document.getElementById(
+                "scrollProgress"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            function() {
+
+                const scrollTop =
+                    window.scrollY;
+
+
+                const documentHeight =
+                    document.documentElement
+                        .scrollHeight -
+                    document.documentElement
+                        .clientHeight;
+
+
+                const scrollPercent =
+                    documentHeight > 0
+                        ? (
+                            scrollTop /
+                            documentHeight
+                        ) * 100
+                        : 0;
+
+
+                scrollProgress.style.width =
+                    scrollPercent + "%";
+
+            }
+        );
+
+
+        /* =========================
+           VEYRA
+        ========================= */
+
+        const veyraButton =
+            document.getElementById(
+                "veyraButton"
+            );
+
+        const veyraChat =
+            document.getElementById(
+                "veyraChat"
+            );
+
+        const veyraClose =
+            document.getElementById(
+                "veyraClose"
+            );
+
+        const veyraMessages =
+            document.getElementById(
+                "veyraMessages"
+            );
+
+        const veyraInput =
+            document.getElementById(
+                "veyraInput"
+            );
+
+        const veyraSend =
+            document.getElementById(
+                "veyraSend"
+            );
+
+
+        veyraButton.addEventListener(
+            "click",
+            function() {
+
+                veyraChat.classList.toggle(
+                    "open"
+                );
+
+                if (
+                    veyraChat.classList.contains(
+                        "open"
+                    )
+                ) {
+
+                    veyraInput.focus();
+
+                }
+
+            }
+        );
+
+
+        veyraClose.addEventListener(
+            "click",
+            function() {
+
+                veyraChat.classList.remove(
+                    "open"
                 );
 
             }
         );
 
-    </script>
 
+        function addMessage(
+            text,
+            type
+        ) {
+
+            const message =
+                document.createElement(
+                    "div"
+                );
+
+            message.className =
+                "veyra-message " +
+                (
+                    type === "user"
+                        ? "veyra-user"
+                        : "veyra-bot"
+                );
+
+            message.innerHTML =
+                text;
+
+            veyraMessages.appendChild(
+                message
+            );
+
+            veyraMessages.scrollTop =
+                veyraMessages.scrollHeight;
+
+        }
+
+
+        function answerQuestion(question) {
+
+            const q =
+                question.toLowerCase();
+
+
+            if (
+                q.includes("about bhagyashree") ||
+                q.includes("about her") ||
+                q.includes("who is bhagyashree")
+            ) {
+
+                return `
+                    Bhagyashree B is an MCA student and
+                    aspiring IT professional. She learns
+                    technology through academic and personal
+                    projects, with interests in AI, web
+                    development, machine learning, and
+                    computer vision.
+                `;
+
+            }
+
+
+            if (
+                q.includes("skill") ||
+                q.includes("technology")
+            ) {
+
+                return `
+                    Bhagyashree has explored Python, Java,
+                    JavaScript, HTML, CSS, Bootstrap, PHP,
+                    Django, MySQL, SQLite, Git, GitHub,
+                    OpenCV, machine learning, and AI concepts.
+                `;
+
+            }
+
+
+            if (
+                q.includes("aits") ||
+                q.includes("college assistant") ||
+                q.includes("ai assistant")
+            ) {
+
+                return `
+                    AITS AI Assistant is an AI-powered college
+                    website chatbot developed for Aadhya Institute
+                    of Technology and Sciences (AITS). It uses
+                    Python, Django, SQLite, HTML, CSS, JavaScript,
+                    and OpenAI API integration.
+                `;
+
+            }
+
+
+            if (
+                q.includes("coin") ||
+                q.includes("counting")
+            ) {
+
+                return `
+                    Her Coin Detection and Counting project
+                    uses digital image processing techniques
+                    such as Hough Circles, Watershed, Otsu
+                    thresholding, morphology, and distance
+                    transform.
+                `;
+
+            }
+
+
+            if (
+                q.includes("prescription") ||
+                q.includes("medical")
+            ) {
+
+                return `
+                    Her Handwritten Medical Prescription
+                    Recognition project explores image
+                    classification using Python, OpenCV,
+                    HOG features, SVM, and machine learning.
+                `;
+
+            }
+
+
+            if (
+                q.includes("blood bank")
+            ) {
+
+                return `
+                    Her Blood Bank Management System is a
+                    web-based academic project developed using
+                    PHP, MySQL, HTML, CSS, and Bootstrap.
+                `;
+
+            }
+
+
+            if (
+                q.includes("atm simulator")
+            ) {
+
+                return `
+                    ATM Simulator is a Java project created
+                    to practice Java programming and
+                    object-oriented programming concepts.
+                `;
+
+            }
+
+
+            if (
+                q.includes("atm mechanism")
+            ) {
+
+                return `
+                    ATM Mechanism is a front-end project
+                    developed using HTML, CSS, and JavaScript
+                    to practice interface design and interaction.
+                `;
+
+            }
+
+
+            if (
+                q.includes("calculator")
+            ) {
+
+                return `
+                    Neon Calculator is a simple front-end
+                    calculator interface created using HTML
+                    and CSS.
+                `;
+
+            }
+
+
+            if (
+                q.includes("quiz")
+            ) {
+
+                return `
+                    Quiz App is an interactive front-end
+                    project using HTML, CSS, and JavaScript.
+                `;
+
+            }
+
+
+            if (
+                q.includes("project")
+            ) {
+
+                return `
+                    Bhagyashree has worked on projects including
+                    AITS AI Assistant, Coin Detection and Counting,
+                    Handwritten Medical Prescription Recognition,
+                    Blood Bank Management System, ATM Simulator,
+                    ATM Mechanism, Neon Calculator, and Quiz App.
+                `;
+
+            }
+
+
+            if (
+                q.includes("education") ||
+                q.includes("degree")
+            ) {
+
+                return `
+                    Bhagyashree is currently pursuing MCA.
+                    She has completed her B.Sc. with a background
+                    in Computer Science and Mathematics.
+                `;
+
+            }
+
+
+            if (
+                q.includes("mca")
+            ) {
+
+                return `
+                    Bhagyashree is currently pursuing her
+                    Master of Computer Applications (MCA).
+                `;
+
+            }
+
+
+            if (
+                q.includes("github")
+            ) {
+
+                return `
+                    You can explore Bhagyashree's projects
+                    on GitHub:
+                    <a
+                        href="https://github.com/bhagya2026"
+                        target="_blank"
+                        style="color:var(--accent)">
+                        github.com/bhagya2026
+                    </a>
+                `;
+
+            }
+
+
+            if (
+                q.includes("linkedin")
+            ) {
+
+                return `
+                    You can connect with Bhagyashree on
+                    LinkedIn through the Contact section
+                    of this portfolio.
+                `;
+
+            }
+
+
+            if (
+                q.includes("contact") ||
+                q.includes("email")
+            ) {
+
+                return `
+                    You can contact Bhagyashree at
+                    bhagyaharsha2026@gmail.com.
+                `;
+
+            }
+
+
+            if (
+                q.includes("python")
+            ) {
+
+                return `
+                    Python is one of the technologies
+                    Bhagyashree is currently learning and
+                    using in AI, machine learning, and
+                    computer vision projects.
+                `;
+
+            }
+
+
+            if (
+                q.includes("java")
+            ) {
+
+                return `
+                    Bhagyashree is currently improving
+                    her Java programming and OOP fundamentals.
+                `;
+
+            }
+
+
+            if (
+                q.includes("ai")
+            ) {
+
+                return `
+                    Bhagyashree is interested in artificial
+                    intelligence and is learning AI and
+                    machine learning through practical projects.
+                `;
+
+            }
+
+
+            if (
+                q.includes("resume") ||
+                q.includes("cv")
+            ) {
+
+                return `
+                    You can view Bhagyashree's resume by
+                    clicking the "View Resume" button in
+                    the Hero section.
+                `;
+
+            }
+
+
+            if (
+                q.includes("veyra")
+            ) {
+
+                return `
+                    I'm Veyra 🤖, Bhagyashree's portfolio
+                    assistant. I help visitors learn about
+                    her education, skills, projects, and
+                    contact information.
+                `;
+
+            }
+
+
+            if (
+                q.includes("thank") ||
+                q.includes("thanks")
+            ) {
+
+                return `
+                    You're welcome! 😊
+                    Feel free to explore the portfolio.
+                `;
+
+            }
+
+
+            return `
+                I can help you learn about Bhagyashree's
+                education, skills, projects, AI work,
+                GitHub, resume, or contact information.
+                Try asking one of those questions. 😊
+            `;
+
+        }
+
+
+        function sendMessage() {
+
+            const text =
+                veyraInput.value.trim();
+
+
+            if (!text) {
+                return;
+            }
+
+
+            addMessage(
+                text,
+                "user"
+            );
+
+
+            veyraInput.value = "";
+
+
+            setTimeout(
+                function() {
+
+                    addMessage(
+                        answerQuestion(text),
+                        "bot"
+                    );
+
+                },
+                350
+            );
+
+        }
+
+
+        veyraSend.addEventListener(
+            "click",
+            sendMessage
+        );
+
+
+        veyraInput.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Enter"
+                ) {
+
+                    sendMessage();
+
+                }
+
+            }
+        );
+
+
+        document
+            .querySelectorAll(
+                ".veyra-quick button"
+            )
+            .forEach(function(button) {
+
+                button.addEventListener(
+                    "click",
+                    function() {
+
+                        const question =
+                            button.dataset.question;
+
+                        addMessage(
+                            question,
+                            "user"
+                        );
+
+
+                        setTimeout(
+                            function() {
+
+                                addMessage(
+                                    answerQuestion(
+                                        question
+                                    ),
+                                    "bot"
+                                );
+
+                            },
+                            350
+                        );
+
+                    }
+                );
+
+            });
+
+
+        /* =========================
+           GSAP ANIMATIONS
+        ========================= */
+
+        gsap.registerPlugin(
+            ScrollTrigger
+        );
+
+
+        const heroTimeline =
+            gsap.timeline({
+                defaults: {
+                    ease: "power3.out"
+                }
+            });
+
+
+        heroTimeline
+
+            .from(
+                ".hero-label",
+                {
+                    opacity: 0,
+                    y: 20,
+                    duration: 0.6
+                }
+            )
+
+            .from(
+                ".hero h1",
+                {
+                    opacity: 0,
+                    y: 30,
+                    scale: 0.97,
+                    duration: 0.75
+                },
+                "-=0.3"
+            )
+
+            .from(
+                ".hero-subtitle",
+                {
+                    opacity: 0,
+                    y: 18,
+                    duration: 0.5
+                },
+                "-=0.4"
+            )
+
+            .from(
+                ".hero-description",
+                {
+                    opacity: 0,
+                    y: 15,
+                    duration: 0.5
+                },
+                "-=0.35"
+            )
+
+            .from(
+                ".focus-pills span",
+                {
+                    opacity: 0,
+                    y: 10,
+                    scale: 0.9,
+                    stagger: 0.07,
+                    duration: 0.35
+                },
+                "-=0.2"
+            )
+
+            .from(
+                ".hero-buttons .btn",
+                {
+                    opacity: 0,
+                    y: 12,
+                    scale: 0.96,
+                    stagger: 0.08,
+                    duration: 0.45
+                },
+                "-=0.15"
+            )
+
+            .from(
+                ".hero-chips .chip",
+                {
+                    opacity: 0,
+                    y: 10,
+                    stagger: 0.07,
+                    duration: 0.35
+                },
+                "-=0.15"
+            );
+
+
+        /* LOGO */
+
+        gsap.from(
+            ".bb-logo",
+            {
+                opacity: 0,
+                x: -25,
+                duration: 0.8,
+                ease: "power3.out"
+            }
+        );
+
+
+        /* NAVIGATION */
+
+        gsap.from(
+            ".nav-menu li",
+            {
+                opacity: 0,
+                y: -15,
+                stagger: 0.08,
+                duration: 0.5,
+                delay: 0.25,
+                ease: "power2.out"
+            }
+        );
+
+
+        /* SECTION TITLES */
+
+        gsap.utils
+            .toArray(".section-title")
+            .forEach(
+                function(title) {
+
+                    gsap.from(
+                        title,
+                        {
+                            scrollTrigger: {
+                                trigger: title,
+                                start: "top 85%",
+                                toggleActions:
+                                    "play none none reverse"
+                            },
+
+                            opacity: 0,
+
+                            y: 30,
+
+                            duration: 0.7,
+
+                            ease: "power3.out"
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* CARDS */
+
+        gsap.utils
+            .toArray(".reveal-card")
+            .forEach(
+                function(card) {
+
+                    gsap.from(
+                        card,
+                        {
+                            scrollTrigger: {
+                                trigger: card,
+                                start: "top 88%",
+                                toggleActions:
+                                    "play none none reverse"
+                            },
+
+                            opacity: 0,
+
+                            y: 35,
+
+                            scale: 0.98,
+
+                            duration: 0.7,
+
+                            ease: "power3.out"
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* LEARNING PILLS */
+
+        gsap.from(
+            ".learning-pills span",
+            {
+                scrollTrigger: {
+                    trigger: "#learning",
+                    start: "top 80%",
+                    toggleActions:
+                        "play none none reverse"
+                },
+
+                opacity: 0,
+
+                scale: 0.75,
+
+                stagger: 0.07,
+
+                duration: 0.4,
+
+                ease: "back.out(1.7)"
+
+            }
+        );
+
+
+        /* EDUCATION DOTS */
+
+        gsap.from(
+            ".timeline-dot",
+            {
+                scrollTrigger: {
+                    trigger: ".timeline",
+                    start: "top 80%"
+                },
+
+                scale: 0,
+
+                stagger: 0.25,
+
+                duration: 0.5,
+
+                ease: "back.out(2)"
+
+            }
+        );
+
+
+        /* VEYRA ANIMATION */
+
+        gsap.fromTo(
+            ".veyra-button",
+            {
+                scale: 0,
+                rotation: -25
+            },
+            {
+                scale: 1,
+                rotation: 0,
+                duration: 0.8,
+                delay: 1.2,
+                ease: "back.out(1.7)"
+            }
+        );
+
+
+        gsap.to(
+            ".veyra-button",
+            {
+                y: -5,
+                duration: 1.5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            }
+        );
+
+    </script>
 
 </body>
 
